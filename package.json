@@ -1,0 +1,17 @@
+{
+  "name": "divus-beer",
+  "version": "1.0.0",
+  "description": "Site de pedidos de chope da Divus Beer com painel da equipe",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
