@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel · Divus Beer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7efe2,#120c08);--bg2:light-dark(#efe2cc,#1d140d);--card:light-dark(#fffaf2,#24190f);--ink:light-dark(#1d130b,#f6ead6);--mute:light-dark(#6d5a47,#b9a58c);--line:light-dark(#dcc9ad,#3a2a1c);--or:#f08a1c;--rd:#d33a1c;--fire:linear-gradient(180deg,#ffc24a,#f08a1c 45%,#d33a1c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;padding:16px max(3vw,12px)}
+h1{font:800 34px/1.05 "Grenze Gotisch",Georgia,serif;margin:0}
+.btn{font:700 16px/1 "Barlow Condensed",sans-serif;min-height:42px;padding:0 14px;border-radius:10px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--fire);color:#1a0d04}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}.btn[aria-pressed=true]{background:var(--fire);color:#1a0d04;border-color:transparent}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input,textarea{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.muted{color:var(--mute)}.small{font-size:14px}[hidden]{display:none!important}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.top img{width:48px;height:48px;border-radius:50%}
+.msg{padding:12px;border-radius:10px;background:var(--bg2);margin-bottom:12px}
+.login{max-width:360px;margin:12vh auto;display:grid;gap:12px;text-align:center}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font:700 22px "Barlow Condensed"}.stats small{display:block;font:500 13px Barlow;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--bg2);border-radius:14px;padding:10px;min-height:300px}.col h2{margin:4px 4px 10px;font:700 19px "Barlow Condensed";display:flex;justify-content:space-between}
+.oc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;display:grid;gap:6px;font-size:15px}
+.oc.new{border:2px solid var(--rd);animation:pulse 1.4s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 6px #d33a1c44}}
+.oc .h{display:flex;justify-content:space-between;gap:8px;font:700 19px "Barlow Condensed"}.oc ul{margin:0;padding-left:18px}
+.evt{background:var(--bg2);border-radius:10px;padding:8px 10px;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.ed{display:grid;grid-template-columns:2fr 3fr 80px 110px 140px 60px 44px;gap:8px;align-items:center;margin-bottom:8px}
+@media(max-width:800px){.ed{grid-template-columns:1fr 1fr}.ed .hd{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<form class="login" id="login" hidden>
+  <img src="img/logo.jpg" alt="Divus Beer" style="width:110px;height:110px;border-radius:50%;margin:0 auto">
+  <h1>Painel da equipe</h1>
+  <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
+  <button class="btn" type="submit">Entrar</button>
+  <div class="muted small" id="lMsg"></div>
+</form>
+
+<main id="app" hidden>
+  <div class="top">
+    <img src="img/logo.jpg" alt=""><h1>Pedidos</h1>
+    <button class="btn ghost" data-tab="ped" aria-pressed="true">Pedidos</button>
+    <button class="btn ghost" data-tab="edit" aria-pressed="false">Cardápio</button>
+    <button class="btn ghost" id="snd">Ativar alerta sonoro</button>
+    <span class="small muted" id="conn">Conectando…</span>
+    <span style="margin-left:auto;display:flex;gap:8px"><a class="btn ghost" href="/" target="_blank">Ver site</a><button class="btn ghost" id="sair">Sair</button></span>
+  </div>
+  <div class="msg" id="pMsg" hidden></div>
+  <section id="tabPed">
+    <div class="stats" id="stats"></div>
+    <div class="board" id="board"></div>
+  </section>
+  <section id="tabEdit" hidden>
+    <p class="muted small">Itens com litros maiores que zero entram no cálculo de barris do site. Desmarque "ativo" para esconder. Imagem: nome de um arquivo dentro de public/img, por exemplo img/chope50.jpg.</p>
+    <div class="ed muted small"><span class="hd">Nome</span><span class="hd">Descrição</span><span class="hd">Litros</span><span class="hd">Preço R$</span><span class="hd">Imagem</span><span class="hd">Ativo</span><span></span></div>
+    <div id="edRows"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn ghost" id="edAdd">Adicionar item</button><button class="btn" id="edSave">Salvar cardápio</button><span id="edMsg" class="small muted"></span></div>
+  </section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ST={novo:'Recebido',preparo:'Em preparo',pronto:'Saiu / pronto',entregue:'Entregue',cancelado:'Cancelado'};
+let orders=[],audio=null,es=null,edList=[];
+async function api(url,opt={}){const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json'},credentials:'same-origin'});
+  if(r.status===401){showLogin();throw new Error('login')}const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.erro||'Erro');return d}
+
+/* login */
+function showLogin(){$('#app').hidden=true;$('#login').hidden=false;es&&es.close();$('#senha').focus()}
+$('#login').onsubmit=async e=>{e.preventDefault();$('#lMsg').textContent='Entrando…';
+  try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#senha').value})});
+    const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.erro||'Não foi possível entrar.');$('#senha').value='';$('#lMsg').textContent='';start()}
+  catch(err){$('#lMsg').textContent=err.message}};
+$('#sair').onclick=async()=>{await fetch('/api/logout',{method:'POST'});showLogin()};
+
+/* início */
+async function start(){$('#login').hidden=true;$('#app').hidden=false;await load();live();loadMenu()}
+async function load(){try{orders=await api('/api/admin/pedidos');render()}catch(e){if(e.message!=='login'){$('#pMsg').hidden=false;$('#pMsg').textContent='Não foi possível carregar os pedidos.'}}}
+
+/* tempo real */
+function live(){es&&es.close();es=new EventSource('/api/admin/eventos');
+  es.addEventListener('ola',()=>{$('#conn').textContent='● Ao vivo';$('#pMsg').hidden=true});
+  es.addEventListener('novo',e=>{const o=JSON.parse(e.data);if(!orders.some(x=>x.id===o.id))orders.unshift(o);beep();render()});
+  es.addEventListener('status',e=>{const d=JSON.parse(e.data),o=orders.find(x=>x.id===d.id);if(o){o.status=d.status;o.atualizado=d.atualizado;render()}});
+  es.onerror=()=>{$('#conn').textContent='Reconectando…';fetch('/api/admin/eu').then(r=>r.json()).then(d=>{if(!d.logado)showLogin()}).catch(()=>{})};
+  es.onopen=()=>load()}
+
+/* som */
+$('#snd').onclick=()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();beep();$('#snd').textContent='Alerta sonoro ligado'}catch(e){}};
+function beep(){if(!audio)return;[0,.25,.5].forEach(t=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);
+  g.gain.setValueAtTime(.3,audio.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+t+.2);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.22)})}
+
+/* quadro */
+function render(){const today=new Date().toDateString(),hj=orders.filter(o=>new Date(o.criado).toDateString()===today&&o.status!=='cancelado');
+  const novos=orders.filter(o=>o.status==='novo').length;document.title=(novos?`(${novos}) `:'')+'Painel · Divus Beer';
+  $('#stats').innerHTML=`<div>${hj.length}<small>pedidos hoje</small></div><div>${hj.reduce((s,o)=>s+(+o.litros||0),0)} L<small>chope hoje</small></div><div>${brl(hj.reduce((s,o)=>s+(+o.total||0),0))}<small>faturamento hoje</small></div><div>${novos}<small>aguardando aceite</small></div>`;
+  const cols=[['novo','Novos'],['preparo','Em preparo'],['pronto','Pronto / saiu'],['fim','Concluídos']];
+  $('#board').innerHTML=cols.map(([k,t])=>{const os=orders.filter(o=>k==='fim'?(o.status==='entregue'||o.status==='cancelado'):o.status===k).slice(0,k==='fim'?30:999);
+    if(k!=='fim')os.sort((a,b)=>String(a.cliente?.data+a.cliente?.hora).localeCompare(String(b.cliente?.data+b.cliente?.hora)));
+    return`<div class="col"><h2>${t}<span>${os.length}</span></h2>${os.map(card).join('')||'<p class="muted small" style="padding:4px">Nada aqui.</p>'}</div>`}).join('')}
+function card(o){const c=o.cliente||{},ev=o.evento,tel=String(c.tel||'').replace(/\D/g,''),nx={novo:['preparo','Aceitar'],preparo:['pronto','Pronto / saiu'],pronto:['entregue','Concluir']}[o.status];
+  return`<div class="oc ${o.status==='novo'?'new':''}"><div class="h"><span>${esc(o.num)} · ${esc(c.nome)}</span><span>${brl(o.total)}</span></div>
+  <div class="small muted">Feito ${new Date(o.criado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${esc(ST[o.status]||o.status)}</div>
+  <ul>${(o.itens||[]).map(i=>`<li>${esc(i.qtd)}× ${esc(i.nome)}</li>`).join('')}</ul>
+  <div class="small"><strong>${esc(c.modo)}: ${esc(String(c.data||'').split('-').reverse().join('/'))} às ${esc(c.hora)}</strong>${c.end?'<br>'+esc(c.end):''}<br>${esc(c.pag)} · ${esc(c.tel)}${c.obs?'<br>Obs: '+esc(c.obs):''}</div>
+  ${ev?`<div class="evt">${esc(ev.tipo)} · ${esc(ev.convidados)} convidados · ${esc(ev.horas)} h · ${esc(ev.pctBebem)}% bebem · perfil ${esc(ev.perfil)}${(ev.extras||[]).length?' · '+esc(ev.extras.join(', ')):''}<br>Precisa ~${esc(ev.litrosNecessarios)} L · sugerido ${esc(ev.litrosSugeridos)} L · ${esc(ev.chopeiras)} chopeira(s)${ev.copos?' · '+esc(ev.copos)+' copos':''}</div>`:''}
+  <div class="acts">${nx?`<button class="btn" data-st="${esc(o.id)}" data-v="${nx[0]}">${nx[1]}</button>`:''}${o.status!=='cancelado'&&o.status!=='entregue'?`<button class="btn ghost" data-st="${esc(o.id)}" data-v="cancelado">Recusar</button>`:''}${tel?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${tel.length<=11?'55':''}${tel}">WhatsApp</a>`:''}</div></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-st]');if(!b)return;b.disabled=true;
+  try{await api('/api/admin/pedidos/'+encodeURIComponent(b.dataset.st),{method:'PATCH',body:JSON.stringify({status:b.dataset.v})});
+    const o=orders.find(x=>x.id===b.dataset.st);if(o){o.status=b.dataset.v;render()}}
+  catch(err){b.disabled=false;if(err.message!=='login'){$('#pMsg').hidden=false;$('#pMsg').textContent='Não salvou: '+err.message}}});
+
+/* abas */
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#tabPed').hidden=b.dataset.tab!=='ped';$('#tabEdit').hidden=b.dataset.tab!=='edit'});
+
+/* cardápio */
+async function loadMenu(){try{edList=await api('/api/admin/cardapio');renderEd()}catch(e){}}
+function renderEd(){$('#edRows').innerHTML=edList.map((m,i)=>`<div class="ed" data-i="${i}"><input data-f="nome" value="${esc(m.nome)}" aria-label="Nome"><input data-f="desc" value="${esc(m.desc)}" aria-label="Descrição"><input data-f="litros" type="number" min="0" value="${esc(m.litros)}" aria-label="Litros"><input data-f="preco" type="number" min="0" step="0.01" value="${esc(m.preco)}" aria-label="Preço"><input data-f="img" value="${esc(m.img)}" aria-label="Imagem" placeholder="img/foto.jpg"><input data-f="ativo" type="checkbox" ${m.ativo?'checked':''} aria-label="Ativo" style="min-height:24px"><button class="btn ghost" data-del="${i}" aria-label="Remover">×</button></div>`).join('')}
+$('#edRows').addEventListener('input',e=>{const r=e.target.closest('.ed'),f=e.target.dataset.f;if(!r||!f)return;const m=edList[+r.dataset.i];m[f]=f==='ativo'?e.target.checked:(f==='litros'||f==='preco')?+e.target.value:e.target.value});
+$('#edRows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){edList.splice(+d.dataset.del,1);renderEd()}});
+$('#edAdd').onclick=()=>{edList.push({id:'i'+Date.now().toString(36),nome:'Novo item',desc:'',litros:0,preco:0,ativo:true,img:''});renderEd()};
+$('#edSave').onclick=async()=>{$('#edMsg').textContent='Salvando…';try{edList=await api('/api/admin/cardapio',{method:'PUT',body:JSON.stringify({itens:edList})});renderEd();$('#edMsg').textContent='Cardápio salvo. O site já mostra a versão nova.'}catch(e){$('#edMsg').textContent='Não salvou: '+e.message}};
+
+fetch('/api/admin/eu').then(r=>r.json()).then(d=>d.logado?start():showLogin()).catch(showLogin);
+}
+</script>
+</body>
+</html>
