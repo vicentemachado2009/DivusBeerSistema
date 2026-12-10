@@ -3,269 +3,521 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Divus Beer</title>
+<title>Divus Beer · Chope Pilsen Puro Malte</title>
+<meta name="description" content="Chope Pilsen Divüs Puro Malte em barris de 30 e 50 litros para a sua festa. Calcule quanto chope precisa e peça pelo WhatsApp (37) 9929-9553.">
+<meta name="theme-color" content="#0f0a07">
+<link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800;900&family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: festa de boteco com orgulho de cervejaria — quente, direto, generoso
-   IDEA: o rótulo do barril Divus: preto, letras góticas em brasa, selo de prêmio
-   PICTURE: foto da torneira na casa + calculadora com o resultado grande em litros
-   COLOUR and TYPE: preto-malte, laranja-brasa, vermelho-lúpulo; Grenze Gotisch + Barlow
-   LAYOUT: cabeçalho fixo com sacola, hero com foto, calculadora, cardápio, a casa, rodapé; painel em colunas */
-:root{color-scheme:light dark;--bg:light-dark(#f7efe2,#120c08);--bg2:light-dark(#efe2cc,#1d140d);--card:light-dark(#fffaf2,#24190f);--ink:light-dark(#1d130b,#f6ead6);--mute:light-dark(#6d5a47,#b9a58c);--line:light-dark(#dcc9ad,#3a2a1c);--or:#f08a1c;--rd:#d33a1c;--fire:linear-gradient(180deg,#ffc24a,#f08a1c 45%,#d33a1c);--ok:#3d9a52}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--malt:#0f0a07;--malt2:#1c130c;--card:#241910;--line:#3d2b1c;--cream:#f7ead4;--mut:#c2ab8d;--or:#f08a1c;--gold:#ffc24a;--rd:#d33a1c;--wa:#25d366;--wa-d:#128c4a;--fire:linear-gradient(180deg,#ffd36b,#f08a1c 45%,#d33a1c)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em;font-weight:800}
-h2{font-size:clamp(34px,5vw,50px)}h3{font-size:26px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;min-height:46px;padding:0 20px;border-radius:10px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--fire);color:#1a0d04}
-.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}.btn.sm{min-height:40px;font-size:15px;padding:0 14px}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-input,select,textarea{font:16px Barlow,sans-serif;width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-label{font-weight:500;font-size:15px;display:block}label>input,label>select,label>textarea{margin-top:5px}
-.muted{color:var(--mute)}.small{font-size:14px}.nowrap{white-space:nowrap}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--malt);color:var(--cream);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Grenze Gotisch',Georgia,serif;font-weight:800;line-height:1.02;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5.5vw,4rem)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+section{padding:clamp(4rem,9vw,7rem) 0;position:relative}
+.fire{background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{font:700 1rem 'Barlow Condensed';letter-spacing:.06em;color:var(--gold);margin:0 0 .5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:0 1.5rem;border-radius:999px;border:0;cursor:pointer;font:700 1.1rem 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-decoration:none;background:var(--fire);color:#1a0d04;box-shadow:0 6px 0 #8a2a10}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #8a2a10}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 6px 0 var(--wa-d)}
+.btn.wa:active{box-shadow:0 3px 0 var(--wa-d)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+.btn.sm{min-height:44px;padding:0 1.1rem;font-size:1rem}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.nowrap{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3Zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.7 1.1 1.2-3.6-.3-.4A10.6 10.6 0 0 1 16 5.4Zm-4 5.2c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.7.9 4.4.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.2c-.2.3-.4.3-.8.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5Z"/></symbol></svg>
 
+<!-- ================= HEADER ================= -->
 <style>
-.top{position:sticky;top:0;z-index:20;background:#0e0906;color:#f6ead6;border-bottom:1px solid #3a2a1c}
-.top .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:none}
-.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
-.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.top nav a{color:inherit;text-decoration:none;font:600 17px "Barlow Condensed";padding:10px 10px;border-radius:8px}.top nav a:hover{background:#2a1d12}
-.bag{position:relative}.bag b{position:absolute;top:-6px;right:-6px;background:var(--rd);color:#fff;border-radius:99px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center}
-@media(max-width:760px){.top nav .hide{display:none}}
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.hd.solid{background:#0f0a07ee;backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:1rem;min-height:76px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand img{width:50px;height:50px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f08a1c66}
+.brand span{font:900 1.7rem 'Grenze Gotisch';white-space:nowrap}
+@media(max-width:400px){.brand span{font-size:1.35rem}.brand img{width:42px;height:42px}}
+.nav{display:flex;gap:.2rem;margin-left:auto}
+.nav a{text-decoration:none;font:600 1.1rem 'Barlow Condensed';padding:.6rem .8rem;border-radius:999px}
+.nav a:hover{background:#ffffff14}
+.bag{position:relative;background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px #f7ead480}
+.bag b{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;border-radius:99px;background:var(--rd);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.bag b[data-n="0"]{display:none}
+.burger{display:none;width:46px;height:46px;border:0;background:none;cursor:pointer;padding:10px}
+.burger i{display:block;height:3px;background:var(--cream);margin:5px 0;border-radius:2px}
+@media(max-width:940px){
+ .nav{position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;background:var(--malt);transform:translateY(-100%);transition:transform .4s;margin:0}
+ .nav.open{transform:none}.nav a{font-size:2rem}
+ .burger{display:block;position:relative;z-index:2}.hd .wa-top{display:none}.bag{margin-left:auto}
+ .brand{position:relative;z-index:2}}
 </style>
-<header class="top"><div class="wrap">
-  <a href="#" aria-label="Início"><img src="img/logo.jpg" alt="Divus Pilsen Puro Malte"></a>
-  <nav>
-    <a class="hide" href="#calculadora">Calculadora</a><a class="hide" href="#cardapio">Cardápio</a><a class="hide" href="#casa">A casa</a>
-    <a href="https://wa.me/553799299553" target="_blank" rel="noopener">WhatsApp</a>
-  </nav>
-  <button class="btn sm bag" id="bagBtn" aria-label="Abrir pedido">Pedido <b id="bagN">0</b></button>
+<header class="hd" id="hd"><div class="wrap">
+ <a class="brand" href="#inicio"><img src="img/logo.jpg" alt=""><span class="fire">Divus Beer</span></a>
+ <nav class="nav" id="nav" aria-label="Principal">
+  <a href="#inicio">Início</a><a href="#cardapio">Chopes</a><a href="#calculadora">Calculadora</a><a href="#casa">A casa</a><a href="#duvidas">Dúvidas</a>
+ </nav>
+ <button class="btn sm bag" id="bagBtn" type="button">Pedido <b id="bagN" data-n="0">0</b></button>
+ <a class="btn sm wa wa-top" data-wa="Olá! Vim pelo site da Divus Beer e quero fazer um pedido de chope." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
+ <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
 </div></header>
 
-<main id="site">
+<main>
+<!-- ================= HERO ================= -->
 <style>
-.hero{position:relative;background:#0e0906;color:#f6ead6;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:min(78vh,640px)}
-.hero .txt{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
-.hero h1{font-size:clamp(44px,6.4vw,84px);background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
-.hero p{font-size:19px;max-width:34em;margin:0;color:#e5d4bb}
-.hero .ph{position:relative;overflow:hidden}.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0906,transparent 35%)}
-.hrs{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;color:#cdb89b}.hrs strong{color:#ffc24a}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .ph{height:300px;order:-1}.hero .ph::after{background:linear-gradient(0deg,#0e0906,transparent 50%)}}
+.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 70px;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:-10% 0 0;z-index:-2;background:url(img/torneira.jpg) center 30%/cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f0a07 20%,#0f0a07cc 50%,#0f0a0755),linear-gradient(0deg,#0f0a07,transparent 40%)}
+.hero .wrap{display:grid;gap:1.4rem;max-width:1200px;width:100%}
+.hero h1{font-size:clamp(4rem,13vw,9.5rem);line-height:.85;margin:0}
+.hero h1 span{display:block}
+.hero .lead{font-size:clamp(1.1rem,2.2vw,1.35rem);max-width:34em;margin:0;color:#ecdcc2}
+.acts{display:flex;flex-wrap:wrap;gap:.9rem}
+.facts{display:flex;flex-wrap:wrap;gap:.8rem 2rem;font-size:1rem;color:var(--mut)}
+.facts b{color:var(--gold);font-weight:700}
+.bub{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff9,#ffc24a33 60%,transparent 70%);pointer-events:none;z-index:-1}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:28px;height:44px;border:2px solid #f7ead499;border-radius:20px}
+.cue i{position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--gold)}
 </style>
-<section class="hero">
-  <div class="txt">
-    <h1>Chopp Divus gelado na sua festa</h1>
-    <p>Chope Pilsen Divüs Puro Malte, premiado como Tradição em Chopp. Monte o pedido aqui, a gente prepara os barris e leva a chopeira.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#calculadora">Calcular chopp da festa</a><a class="btn ghost" href="#cardapio">Ver cardápio</a></div>
-    <div class="hrs"><span>Produção: <strong>seg a sex, 9h30–16h30</strong></span><span>WhatsApp: <strong class="nowrap">(37) 9929-9553</strong></span></div>
+<section class="hero" id="inicio">
+ <div class="bg" id="heroBg"></div>
+ <div id="bubbles"></div>
+ <div class="wrap">
+  <p class="kick h-in">Chope Pilsen Divüs Puro Malte</p>
+  <h1 class="fire"><span class="h-l">Divus</span><span class="h-l">Beer</span></h1>
+  <p class="lead h-in">O mesmo chope gelado das nossas torneiras, premiado como Tradição em Chopp, em barris de 30 e 50 litros para a sua festa.</p>
+  <div class="acts h-in">
+   <a class="btn wa" data-wa="Olá! Quero pedir chope Divus para a minha festa." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir pelo WhatsApp</a>
+   <a class="btn ghost" href="#calculadora">Calcular chope da festa</a>
   </div>
-  <div class="ph"><img src="img/torneira.jpg" alt="Chopp sendo tirado na casa Divus"></div>
+  <div class="facts h-in"><span>Produção: <b>seg a sex, 9h30–16h30</b></span><span>WhatsApp: <b class="nowrap">(37) 9929-9553</b></span></div>
+ </div>
+ <span class="cue" aria-hidden="true"><i></i></span>
 </section>
 
+<!-- ================= FAIXA ================= -->
 <style>
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.qs{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,28px)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chips button{font:600 16px Barlow;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a0d04}
-.res{position:sticky;top:90px;background:#0e0906;color:#f6ead6;border-radius:16px;padding:clamp(20px,3vw,34px);display:grid;gap:14px}
-.big{font:800 clamp(64px,10vw,112px)/.9 "Grenze Gotisch";background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kegs{display:flex;flex-wrap:wrap;gap:10px}
-.keg{background:#24190f;border:1px solid #4a3522;border-radius:12px;padding:10px 14px;font:700 20px "Barlow Condensed"}.keg small{display:block;font:500 13px Barlow;color:#b9a58c}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid #3a2a1c;padding-top:14px}
-.facts div{font:700 26px "Barlow Condensed"}.facts small{display:block;font:500 13px Barlow;color:#b9a58c}
-@media(max-width:820px){.calc{grid-template-columns:1fr}.res{position:static}}
-@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.band{background:var(--fire);color:#1a0d04;overflow:hidden;padding:.9rem 0;transform:rotate(-1.5deg);margin:-1.2rem -2vw 0;position:relative;z-index:2}
+.track{display:flex;width:max-content;gap:2.5rem;font:900 clamp(1.4rem,3vw,2rem) 'Grenze Gotisch';white-space:nowrap}
+.track span::after{content:"✦";margin-left:2.5rem;font-size:.7em;vertical-align:middle}
 </style>
-<section class="band" id="calculadora"><div class="wrap">
-  <h2>Quanto chopp minha festa precisa?</h2>
-  <p class="muted" style="max-width:40em;margin-top:0">Responda o questionário e a gente sugere os barris. A sugestão vai junto com o pedido, assim a equipe confere tudo antes de preparar.</p>
-  <div class="calc">
-    <form class="qs" id="qform" onsubmit="return false">
-      <div><span style="font-weight:500;font-size:15px">É para quê?</span><div class="chips" data-k="tipo">
-        <button type="button" data-v="Aniversário">Aniversário</button><button type="button" data-v="Casamento">Casamento</button><button type="button" data-v="Churrasco">Churrasco</button><button type="button" data-v="Formatura">Formatura</button><button type="button" data-v="Empresa">Confraternização</button><button type="button" data-v="Outro">Outro</button></div></div>
-      <div class="row2">
-        <label>Convidados adultos<input id="qConv" type="number" min="1" max="3000" value="60" inputmode="numeric"></label>
-        <label>Duração (horas)<input id="qHoras" type="number" min="1" max="16" value="5" inputmode="numeric"></label>
-      </div>
-      <label>Quantos vão beber chopp? <span id="qPctL" class="muted">80%</span><input id="qPct" type="range" min="20" max="100" step="5" value="80" style="padding:0;min-height:36px"></label>
-      <div><span style="font-weight:500;font-size:15px">Perfil da galera</span><div class="chips" data-k="perfil">
-        <button type="button" data-v="leve">Bebe pouco</button><button type="button" data-v="medio">Na média</button><button type="button" data-v="forte">Galera animada</button></div></div>
-      <div><span style="font-weight:500;font-size:15px">Detalhes</span><div class="chips" data-k="extras" data-multi>
-        <button type="button" data-v="calor">Dia quente / ao ar livre</button><button type="button" data-v="outras">Vai ter outras bebidas</button><button type="button" data-v="copos">Preciso de copos</button></div></div>
-    </form>
-    <div class="res" aria-live="polite">
-      <div class="muted small" style="color:#b9a58c">Sugestão para <span id="rTipo">sua festa</span></div>
-      <div><span class="big" id="rL">0</span> <span style="font:700 28px 'Barlow Condensed'">litros</span></div>
-      <div class="kegs" id="rKegs"></div>
-      <div class="facts"><div><span id="rCh">1</span><small>chopeira(s)</small></div><div><span id="rCopos">0</span><small>copos sugeridos</small></div><div><span id="rPP">0</span><small>litros por pessoa</small></div></div>
-      <div class="small" style="color:#b9a58c" id="rObs"></div>
-      <button class="btn" id="rAdd">Colocar no pedido</button>
-    </div>
-  </div>
-</div></section>
-
-<style>
-#cardapio{background:var(--bg2)}
-.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.item h3{font-size:24px;margin:0}.item .p{font:700 24px "Barlow Condensed";margin-top:auto}
-.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 20px Barlow;cursor:pointer}.qty span{min-width:28px;text-align:center;font-weight:700}
-</style>
-<section class="band" id="cardapio"><div class="wrap">
-  <h2>Cardápio</h2>
-  <p class="muted small" id="menuNote" style="margin-top:0">Barris com chope Pilsen Divüs Puro Malte.</p>
-  <div class="menu" id="menu"></div>
-</div></section>
-
-<style>
-.casa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:center}
-.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.gal img{flex:none;width:min(240px,62vw);aspect-ratio:9/14;object-fit:cover;border-radius:14px;scroll-snap-align:start}
-.award{display:flex;gap:16px;align-items:center;margin-top:18px}.award img{width:120px;aspect-ratio:1;object-fit:cover;border-radius:12px}
-@media(max-width:820px){.casa{grid-template-columns:1fr}}
-</style>
-<section class="band" id="casa"><div class="wrap casa">
-  <div>
-    <h2>Da nossa casa para a sua</h2>
-    <p>O mesmo chopp que sai das torneiras da casa, nas noites de música ao vivo, formaturas e aniversários, vai no barril para o seu evento.</p>
-    <div class="award"><img src="img/premio.jpg" alt="Equipe recebendo o certificado Tradição em Chopp"><div><strong>Tradição em Chopp</strong><br><span class="muted small">Reconhecimento recebido pela nossa equipe.</span></div></div>
-  </div>
-  <div>
-    <div class="gal" id="gal" tabindex="0" aria-label="Fotos da casa">
-      <img src="img/casa.jpg" alt="Mesas cheias no pátio"><img src="img/musica.jpg" alt="Música ao vivo"><img src="img/galera.jpg" alt="Clientes na casa"><img src="img/brinde.jpg" alt="Brinde em festa"><img src="img/chopeira.jpg" alt="Chopeira na festa"><img src="img/premio-evento.jpg" alt="Evento na casa">
-    </div>
-    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost sm" data-g="-1" aria-label="Anterior">‹</button><button class="btn ghost sm" data-g="1" aria-label="Próxima">›</button></div>
-  </div>
-</div></section>
-
-<style>
-footer{background:#0e0906;color:#cdb89b}footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}footer a{color:#ffc24a}
-</style>
-<footer class="band"><div class="wrap">
-  <img src="img/logo.jpg" alt="" style="width:70px;height:70px;border-radius:50%">
-  <div><strong style="color:#f6ead6">Divus Beer</strong><br>Produção: seg a sex, 9h30–16h30</div>
-  <div>WhatsApp: <a href="https://wa.me/553799299553" target="_blank" rel="noopener">(37) 9929-9553</a></div>
-  <div style="margin-left:auto"><a href="/painel">Área da equipe</a></div>
-</div></footer>
-</main>
-
-<style>
-.dr{position:fixed;inset:0;z-index:40;background:#0009;display:flex;justify-content:flex-end}
-.dr>div{width:min(480px,100%);height:100%;overflow-y:auto;background:var(--bg);padding:20px;display:grid;gap:14px;align-content:start}
-.ln{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
-.tot{display:flex;justify-content:space-between;font:700 24px "Barlow Condensed"}
-.evt{background:var(--bg2);border-radius:12px;padding:12px;font-size:14px}
-.steps{display:flex;gap:6px}.steps span{flex:1;height:8px;border-radius:9px;background:var(--line)}.steps span.on{background:var(--or)}
-.msg{padding:12px;border-radius:10px;background:var(--bg2);font-size:15px}
-</style>
-<div class="dr" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Seu pedido"><div>
-  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Seu pedido</h3><button class="btn ghost sm" id="drClose">Fechar</button></div>
-  <div id="track" hidden></div>
-  <div id="cartBox"></div>
-  <form id="ck" style="display:grid;gap:12px" hidden>
-    <label>Nome<input id="cNome" required autocomplete="name"></label>
-    <label>WhatsApp<input id="cTel" required inputmode="tel" autocomplete="tel" placeholder="(37) 9 9999-9999"></label>
-    <div class="chips" data-k="modo"><button type="button" data-v="Entrega" aria-pressed="true">Entrega</button><button type="button" data-v="Retirada">Retirar na casa</button></div>
-    <label id="endL">Endereço da entrega<input id="cEnd" autocomplete="street-address"></label>
-    <div class="row2"><label>Data<input id="cData" type="date" required></label><label>Horário<input id="cHora" type="time" required></label></div>
-    <div class="small muted" id="hrsWarn"></div>
-    <label>Pagamento<select id="cPag"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
-    <label>Observações<textarea id="cObs" rows="2" placeholder="Ponto de referência, voltagem da tomada, etc."></textarea></label>
-    <button class="btn" type="submit" id="ckGo">Enviar pedido</button>
-    <a class="btn ghost" id="ckWa" target="_blank" rel="noopener" href="#">Mandar pelo WhatsApp</a>
-    <div class="msg" id="ckMsg" hidden></div>
-  </form>
+<div class="band" aria-hidden="true"><div class="track" id="track">
+ <span>Pilsen puro malte</span><span>Tradição em Chopp</span><span>Barris de 30 e 50 litros</span><span>Chope gelado na sua festa</span><span>Pedido pelo WhatsApp</span>
+ <span>Pilsen puro malte</span><span>Tradição em Chopp</span><span>Barris de 30 e 50 litros</span><span>Chope gelado na sua festa</span><span>Pedido pelo WhatsApp</span>
 </div></div>
 
+<!-- ================= CARDÁPIO ================= -->
+<style>
+.menu .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2.2rem}
+.menu .head p{max-width:32em;color:var(--mut);margin:0}
+.kegs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.6rem}
+.keg{background:linear-gradient(160deg,var(--card),#160f0a);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.keg .ph{position:relative;aspect-ratio:16/10;overflow:hidden}
+.keg .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.keg:hover .ph img{transform:scale(1.06)}
+.keg .lt{position:absolute;left:1rem;top:1rem;background:var(--fire);color:#1a0d04;border-radius:999px;padding:.35rem .9rem;font:900 1.4rem 'Grenze Gotisch'}
+.keg .bd{padding:1.4rem 1.5rem 1.6rem;display:grid;gap:.8rem;align-content:start}
+.keg h3{font-size:2.2rem;margin:0}
+.keg .pr{font:700 2rem 'Barlow Condensed';color:var(--gold)}
+.keg .row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.qty{display:inline-flex;align-items:center;gap:.3rem;background:#ffffff10;border-radius:999px;padding:.25rem}
+.qty button{width:42px;height:42px;border-radius:50%;border:0;background:var(--cream);color:var(--malt);font:700 1.4rem Barlow;cursor:pointer}
+.qty span{min-width:2ch;text-align:center;font-weight:700}
+</style>
+<section class="menu" id="cardapio"><div class="wrap">
+ <div class="head rv"><div><p class="kick">Nossos barris</p><h2>Escolha o <span class="fire">seu chope</span></h2></div><p>Chope Pilsen Divüs Puro Malte, tirado da mesma linha das torneiras da casa. Adicione ao pedido ou chame direto no WhatsApp.</p></div>
+ <div class="kegs" id="menu"></div>
+</div></section>
 
+<!-- ================= COMO FUNCIONA ================= -->
+<style>
+.how{background:var(--malt2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.4rem;margin-top:2rem}
+.step{border-top:3px solid var(--or);padding-top:1.2rem}
+.step svg{width:56px;height:56px;margin-bottom:.6rem}
+.step h3{font-size:1.9rem}
+.step p{color:var(--mut);margin:0}
+</style>
+<section class="how"><div class="wrap">
+ <div class="rv"><p class="kick">Simples assim</p><h2>Do barril pro <span class="fire">seu copo</span></h2></div>
+ <div class="steps">
+  <div class="step rv"><svg viewBox="0 0 56 56" fill="none" stroke="#ffc24a" stroke-width="3"><rect x="10" y="8" width="36" height="42" rx="6"/><path d="M10 20h36M10 38h36M20 28h16"/></svg><h3>Calcule</h3><p>Diga quantos convidados e quantas horas de festa. A calculadora sugere os litros e os barris.</p></div>
+  <div class="step rv"><svg viewBox="0 0 56 56" fill="none" stroke="#ffc24a" stroke-width="3"><path d="M28 6a22 22 0 0 0-19 33L6 50l11-3A22 22 0 1 0 28 6Z"/><path d="M20 24c2 6 6 10 12 12l3-3 5 2-1 5c-10 1-22-11-21-21l5-1 2 5Z"/></svg><h3>Peça</h3><p>Mande o pedido pelo WhatsApp ou pelo site, com o dia, o horário e o endereço.</p></div>
+  <div class="step rv"><svg viewBox="0 0 56 56" fill="none" stroke="#ffc24a" stroke-width="3"><path d="M8 18h28v20H8zM36 24h8l6 7v7H36"/><circle cx="17" cy="41" r="5"/><circle cx="42" cy="41" r="5"/></svg><h3>Brinde</h3><p>A equipe confirma pelo WhatsApp e prepara os barris para entrega ou retirada.</p></div>
+ </div>
+</div></section>
 
+<!-- ================= CALCULADORA ================= -->
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.qs{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1.1rem}
+.qs label,.lbl{font-weight:700;font-size:1rem;display:grid;gap:.35rem}
+.qs input[type=number]{font:1.05rem Barlow;padding:.75rem .9rem;border-radius:14px;border:2px solid var(--line);background:var(--malt);color:var(--cream);min-height:48px;width:100%}
+.qs input[type=range]{width:100%;accent-color:var(--or);min-height:32px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{font:700 1rem Barlow;min-height:44px;padding:0 1rem;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--cream);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a0d04}
+.res{position:sticky;top:96px;border-radius:28px;padding:clamp(1.4rem,3vw,2.2rem);background:radial-gradient(circle at 80% 0%,#3a200e,#160f0a 70%);border:1px solid var(--line);display:grid;gap:1.1rem}
+.big{font:900 clamp(5rem,13vw,8rem)/.85 'Grenze Gotisch'}
+.kgs{display:flex;flex-wrap:wrap;gap:.6rem}
+.kgs div{background:#ffffff10;border:1px solid var(--line);border-radius:16px;padding:.6rem 1rem;font:700 1.4rem 'Barlow Condensed'}
+.kgs small{display:block;font:500 .85rem Barlow;color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;border-top:1px solid var(--line);padding-top:1rem}
+.mini b{display:block;font:700 1.8rem 'Barlow Condensed';color:var(--gold)}.mini span{font-size:.85rem;color:var(--mut)}
+.why{font-size:.88rem;color:var(--mut);margin:0}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.res{position:static}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style>
+<section id="calculadora"><div class="wrap">
+ <div class="rv" style="margin-bottom:2rem"><p class="kick">Questionário da festa</p><h2>Quanto chope a sua <span class="fire">festa precisa?</span></h2><p style="color:var(--mut);max-width:40em;margin:0">Responda e veja a sugestão de litros e barris. Ela vai junto com o pedido, assim a equipe confere tudo antes de preparar.</p></div>
+ <div class="calc">
+  <form class="qs rv" onsubmit="return false">
+   <div class="lbl">É para quê?<div class="chips" data-k="tipo"><button type="button" data-v="Aniversário">Aniversário</button><button type="button" data-v="Casamento">Casamento</button><button type="button" data-v="Churrasco">Churrasco</button><button type="button" data-v="Formatura">Formatura</button><button type="button" data-v="Empresa">Confraternização</button><button type="button" data-v="Outro">Outro</button></div></div>
+   <div class="two"><label>Convidados adultos<input id="qConv" type="number" min="1" max="3000" value="60" inputmode="numeric"></label><label>Duração (horas)<input id="qHoras" type="number" min="1" max="16" value="5" inputmode="numeric"></label></div>
+   <label>Quantos vão beber chope? <span id="qPctL" style="color:var(--gold)">80%</span><input id="qPct" type="range" min="20" max="100" step="5" value="80"></label>
+   <div class="lbl">Perfil da galera<div class="chips" data-k="perfil"><button type="button" data-v="leve">Bebe pouco</button><button type="button" data-v="medio">Na média</button><button type="button" data-v="forte">Galera animada</button></div></div>
+   <div class="lbl">Detalhes<div class="chips" data-k="extras"><button type="button" data-v="calor">Dia quente / ao ar livre</button><button type="button" data-v="outras">Vai ter outras bebidas</button></div></div>
+  </form>
+  <div class="res rv" aria-live="polite">
+   <span style="color:var(--mut)">Sugestão para <span id="rTipo">sua festa</span></span>
+   <div><span class="big fire" id="rL">0</span> <span style="font:700 2rem 'Barlow Condensed'">litros</span></div>
+   <div class="kgs" id="rKegs"></div>
+   <div class="mini"><div><b id="rPP">0</b><span>litros por pessoa</span></div><div><b id="rCh">1</b><span>chopeira(s)</span></div><div><b id="rCopos">0</b><span>copos de 300 ml</span></div></div>
+   <p class="why" id="rObs"></p>
+   <div class="acts"><a class="btn wa sm" id="rWa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar no WhatsApp</a><button class="btn sm" id="rAdd" type="button">Colocar no pedido</button></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ================= A CASA ================= -->
+<style>
+.casa{background:var(--malt2);overflow:hidden}
+.casa .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:end;margin-bottom:2.4rem}
+.award{display:flex;gap:1.2rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1rem}
+.award img{width:110px;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.award b{font:900 1.8rem 'Grenze Gotisch';display:block}
+.gal{display:flex;gap:1.2rem;width:max-content;padding:0 max(5vw,18px)}
+.gal figure{margin:0;width:clamp(230px,26vw,320px);aspect-ratio:3/4;border-radius:24px;overflow:hidden;flex:none;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .9rem;background:linear-gradient(transparent,#0f0a07dd);font:700 1.05rem 'Barlow Condensed'}
+@media(max-width:860px){.casa .top{grid-template-columns:1fr}}
+</style>
+<section class="casa" id="casa">
+ <div class="wrap top">
+  <div class="rv"><p class="kick">A casa</p><h2>Da nossa casa <span class="fire">para a sua</span></h2><p style="color:var(--mut);margin:0">O mesmo chope que sai das torneiras da casa, nas noites de música ao vivo, formaturas e aniversários, vai no barril para o seu evento.</p></div>
+  <div class="award rv"><img src="img/premio.jpg" alt="Equipe recebendo o certificado Tradição em Chopp"><div><b class="fire">Tradição em Chopp</b><span style="color:var(--mut)">Reconhecimento recebido pela nossa equipe.</span></div></div>
+ </div>
+ <div class="gal" id="gal">
+  <figure><img src="img/casa.jpg" alt="Mesas cheias no pátio" loading="lazy"><figcaption>Casa cheia</figcaption></figure>
+  <figure><img src="img/musica.jpg" alt="Música ao vivo" loading="lazy"><figcaption>Música ao vivo</figcaption></figure>
+  <figure><img src="img/chopeira.jpg" alt="Chopeira servindo chope" loading="lazy"><figcaption>Direto da chopeira</figcaption></figure>
+  <figure><img src="img/brinde.jpg" alt="Brinde em festa" loading="lazy"><figcaption>Brinde garantido</figcaption></figure>
+  <figure><img src="img/galera.jpg" alt="Clientes na casa" loading="lazy"><figcaption>A galera</figcaption></figure>
+  <figure><img src="img/premio-evento.jpg" alt="Evento na casa" loading="lazy"><figcaption>Eventos</figcaption></figure>
+ </div>
+</section>
+
+<!-- ================= DÚVIDAS ================= -->
+<style>
+.faq{max-width:820px;margin:2rem auto 0;display:grid;gap:.8rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.q button{width:100%;text-align:left;background:none;border:0;color:var(--cream);font:700 1.15rem Barlow;padding:1.1rem 3.2rem 1.1rem 1.3rem;cursor:pointer;position:relative;min-height:56px}
+.q button::after{content:"+";position:absolute;right:1.2rem;top:50%;translate:0 -50%;font-size:1.6rem;color:var(--gold);transition:rotate .3s}
+.q button[aria-expanded=true]::after{rotate:45deg}
+.q .a{height:0;overflow:hidden}.q .a p{margin:0;padding:0 1.3rem 1.2rem;color:var(--mut)}
+</style>
+<section id="duvidas"><div class="wrap">
+ <div class="rv" style="text-align:center"><p class="kick">Dúvidas</p><h2>Perguntas <span class="fire">frequentes</span></h2></div>
+ <div class="faq" id="faq"></div>
+</div></section>
+
+<!-- ================= CTA FINAL ================= -->
+<style>
+.cta{background:var(--fire);color:#1a0d04;text-align:center;overflow:hidden}
+.cta h2{font-size:clamp(3rem,9vw,6.5rem);margin-bottom:.3em}
+.cta p{font-size:1.2rem;max-width:30em;margin:0 auto 2rem}
+.cta .btn.wa{font-size:1.3rem;min-height:62px;padding:0 2.2rem}
+</style>
+<section class="cta"><div class="wrap">
+ <h2 id="ctaT">Bora encher o copo?</h2>
+ <p>Chame no WhatsApp, conte quantos convidados vão e a gente ajuda a escolher os barris.</p>
+ <a class="btn wa" data-wa="Olá! Quero fazer um pedido de chope Divus." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+</div></section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<style>
+footer{background:#0a0604;padding:4rem 0 2rem;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h3{font:700 1.15rem 'Barlow Condensed';color:var(--gold);margin-bottom:.8rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;color:var(--mut)}
+footer a{text-decoration:none}footer a:hover{color:var(--gold)}
+footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.4rem;color:#8d7a62}
+@media(max-width:800px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer><div class="wrap">
+ <div><a class="brand" href="#inicio"><img src="img/logo.jpg" alt=""><span class="fire">Divus Beer</span></a><p style="color:var(--mut);max-width:22em">Chope Pilsen Divüs Puro Malte. Tradição em Chopp.</p></div>
+ <div><h3>Navegue</h3><ul><li><a href="#cardapio">Chopes</a></li><li><a href="#calculadora">Calculadora</a></li><li><a href="#casa">A casa</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+ <div><h3>Atendimento</h3><ul><li>Produção: seg a sex</li><li>9h30 às 16h30</li><li><a data-wa="Olá! Vim pelo site da Divus Beer." target="_blank" rel="noopener">WhatsApp (37) 9929-9553</a></li></ul></div>
+ <div><h3>Pedidos</h3><ul><li><a data-wa="Olá! Quero fazer um pedido de chope Divus." target="_blank" rel="noopener">Pedir pelo WhatsApp</a></li><li><a href="#" data-open-bag>Ver meu pedido</a></li><li><a href="/painel">Área da equipe</a></li></ul></div>
+ <small>© <span id="yr"></span> Divus Beer. Beba com moderação. Venda proibida para menores de 18 anos.</small>
+</div></footer>
+
+<!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+<style>
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.fab .ic{position:relative;width:64px;height:64px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px #0008}
+.fab .ic svg{width:34px;height:34px;fill:#fff}
+.fab .ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--wa);pointer-events:none}
+.fab em{font:700 1rem Barlow;font-style:normal;background:#fff;color:#123;padding:.55rem .95rem;border-radius:999px;box-shadow:0 6px 18px #0006;white-space:nowrap;opacity:0;transform:translateX(10px);pointer-events:none}
+@media(max-width:520px){.fab em{display:none}}
+</style>
+<a class="fab" id="fab" data-wa="Olá! Vim pelo site da Divus Beer e tenho uma dúvida." target="_blank" rel="noopener" aria-label="Falar com a Divus Beer pelo WhatsApp"><em id="fabTip">Fale com a gente</em><span class="ic"><span class="ring"></span><span class="ring"></span><svg><use href="#wa"/></svg></span></a>
+
+<!-- ================= SACOLA / CHECKOUT ================= -->
+<style>
+.dr{position:fixed;inset:0;z-index:70;background:#000a;display:flex;justify-content:flex-end}
+.pane{width:min(470px,100%);height:100%;overflow-y:auto;background:var(--malt2);padding:1.4rem 1.4rem calc(2rem + env(safe-area-inset-bottom,0px));display:grid;gap:1rem;align-content:start;border-left:1px solid var(--line)}
+.pane h3{font-size:2.2rem;margin:0}
+.ln{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.ln small{color:var(--mut)}
+.tot{display:flex;justify-content:space-between;font:700 1.6rem 'Barlow Condensed';color:var(--gold)}
+.fm{display:grid;gap:.85rem}
+.fm label{font-weight:700;display:grid;gap:.3rem;font-size:.95rem}
+.fm input,.fm select,.fm textarea{font:1rem Barlow;padding:.7rem .85rem;border-radius:12px;border:2px solid var(--line);background:var(--malt);color:var(--cream);min-height:46px;width:100%}
+.note{background:#ffffff0d;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;font-size:.92rem;color:var(--mut);margin:0}
+.note b{color:var(--cream)}
+.bar{display:flex;gap:.3rem}.bar i{flex:1;height:9px;border-radius:9px;background:var(--line)}.bar i.on{background:var(--or)}
+</style>
+<div class="dr" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Seu pedido"><div class="pane">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3 class="fire">Seu pedido</h3><button class="btn sm ghost" id="drClose" type="button">Fechar</button></div>
+ <div id="track"></div>
+ <div id="cartBox"></div>
+ <form class="fm" id="ck" hidden novalidate>
+  <label>Nome<input id="cNome" autocomplete="name" required></label>
+  <label>WhatsApp com DDD<input id="cTel" inputmode="tel" autocomplete="tel" placeholder="(37) 9 9999-9999" required></label>
+  <div class="chips" data-k="modo"><button type="button" data-v="Entrega">Entrega</button><button type="button" data-v="Retirada">Retirar na casa</button></div>
+  <label id="endL">Endereço da entrega<input id="cEnd" autocomplete="street-address"></label>
+  <div class="two"><label>Data<input id="cData" type="date" required></label><label>Horário<input id="cHora" type="time" required></label></div>
+  <p class="note" id="hrsWarn" hidden></p>
+  <label>Pagamento<select id="cPag"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
+  <label>Observações<textarea id="cObs" rows="2" placeholder="Ponto de referência, voltagem da tomada etc."></textarea></label>
+  <a class="btn wa" id="ckWa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar pedido pelo WhatsApp</a>
+  <button class="btn" type="submit" id="ckGo">Enviar pelo site</button>
+  <p class="note" id="ckMsg" hidden role="status"></p>
+ </form>
+</div></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
 {
-const WA='553799299553';
-const DEF=[
- {id:'c50',nome:'Chope 50L',desc:'Chope Pilsen Divüs Puro Malte',litros:50,preco:550,ativo:true,img:'img/chope50.jpg'},
- {id:'c30',nome:'Chope 30L',desc:'Chope Pilsen Divüs Puro Malte',litros:30,preco:380,ativo:true,img:'img/chope30.jpg'}];
-let menu=DEF.slice(),cart={},evento=null;
-const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brl=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-cart=ls.get('dv_cart')||{};
-/* chips */
-const pick={tipo:'Aniversário',perfil:'medio',extras:new Set(['copos']),modo:'Entrega'};
-document.querySelectorAll('.chips[data-k]').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>{
-  const on=()=>k==='extras'?pick.extras.has(b.dataset.v):pick[k]===b.dataset.v;b.setAttribute('aria-pressed',on());
-  b.onclick=()=>{if(k==='extras'){pick.extras.has(b.dataset.v)?pick.extras.delete(b.dataset.v):pick.extras.add(b.dataset.v)}else pick[k]=b.dataset.v;
-    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',k==='extras'?pick.extras.has(x.dataset.v):pick[k]===x.dataset.v));k==='modo'?modo():calc()}})});
-/* calculadora */
-function combo(need){const ks=menu.filter(m=>m.ativo&&m.litros>0).sort((a,b)=>b.litros-a.litros);if(!ks.length)return[];
-  let best=null;const rec=(i,acc,l)=>{if(l>=need){const n=acc.reduce((s,x)=>s+x,0);if(!best||l<best.l||(l===best.l&&n<best.n))best={l,n,acc:acc.slice()};return}
-    if(i>=ks.length)return;const mx=Math.ceil((need-l)/ks[i].litros);for(let c=mx;c>=0;c--){acc[i]=c;rec(i+1,acc,l+c*ks[i].litros)}acc[i]=0};
-  rec(0,ks.map(()=>0),0);return best?ks.map((k,i)=>({k,q:best.acc[i]})).filter(x=>x.q):[]}
-function calc(){const conv=Math.max(1,+$('#qConv').value||1),h=Math.min(16,Math.max(1,+$('#qHoras').value||1)),pct=+$('#qPct').value;$('#qPctL').textContent=pct+'%';
-  const rate={leve:.35,medio:.5,forte:.7}[pick.perfil];let L=conv*pct/100*h*rate;
-  if(pick.extras.has('calor'))L*=1.15;if(pick.extras.has('outras'))L*=.8;L=Math.ceil(L*1.1);
-  const c=combo(L),tot=c.reduce((s,x)=>s+x.q*x.k.litros,0),bebem=Math.round(conv*pct/100);
-  const ch=Math.max(1,Math.ceil(bebem/80)),copos=pick.extras.has('copos')?Math.ceil(conv*3/100)*100:0;
-  $('#rL').textContent=tot||L;$('#rTipo').textContent=pick.tipo.toLowerCase()==='outro'?'sua festa':pick.tipo.toLowerCase();
-  $('#rKegs').innerHTML=c.map(x=>`<div class="keg">${x.q}× ${esc(x.k.litros)} L<small>${esc(x.k.nome)}</small></div>`).join('')||'<span class="small">Nenhum barril ativo no cardápio.</span>';
-  $('#rCh').textContent=ch;$('#rCopos').textContent=copos||'—';$('#rPP').textContent=(tot/bebem||0).toLocaleString('pt-BR',{maximumFractionDigits:1});
-  $('#rObs').textContent=`Conta: ${bebem} pessoas bebendo × ${h} h × ${rate.toLocaleString('pt-BR')} L/h, com 10% de folga. Precisa de ${L} L, a combinação entrega ${tot} L.`;
-  evento={tipo:pick.tipo,convidados:conv,horas:h,pctBebem:pct,perfil:pick.perfil,extras:[...pick.extras],litrosNecessarios:L,litrosSugeridos:tot,chopeiras:ch,copos};
-  calc.c=c;calc.ch=ch;calc.copos=copos}
-['#qConv','#qHoras','#qPct'].forEach(s=>$(s).addEventListener('input',calc));
-$('#rAdd').onclick=()=>{cart={};calc.c.forEach(x=>cart[x.k.id]=x.q);const ch=menu.find(m=>m.id==='chop'&&m.ativo);if(ch)cart.chop=calc.ch;
-  const cp=menu.find(m=>m.id==='copo'&&m.ativo);if(cp&&calc.copos)cart.copo=calc.copos/100;ls.set('dv_evt',evento);save();openDr()};
-/* cardápio */
-function renderMenu(){$('#menu').innerHTML=menu.filter(m=>m.ativo).map(m=>`<div class="item">${/^img\/[\w.-]+$/.test(m.img||'')?`<img src="${esc(m.img)}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px">`:''}<h3>${esc(m.nome)}</h3><div class="muted small">${esc(m.desc)}</div>
-  <div class="p">${m.preco?brl(m.preco):'Grátis com barril'}</div><div class="qty"><button data-q="${esc(m.id)}" data-d="-1" aria-label="Tirar">−</button><span>${cart[m.id]||0}</span><button data-q="${esc(m.id)}" data-d="1" aria-label="Adicionar">+</button></div></div>`).join('');calc()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const id=b.dataset.q;cart[id]=Math.max(0,(cart[id]||0)+(+b.dataset.d));if(!cart[id])delete cart[id];save()});
-function lines(){return Object.entries(cart).map(([id,q])=>{const m=menu.find(x=>x.id===id);return m&&q?{id,nome:m.nome,qtd:q,preco:m.preco,litros:m.litros}:null}).filter(Boolean)}
-function save(){ls.set('dv_cart',cart);$('#bagN').textContent=lines().reduce((s,l)=>s+l.qtd,0);renderMenu();renderCart()}
-/* sacola */
-function renderCart(){const L=lines(),t=L.reduce((s,l)=>s+l.qtd*l.preco,0),ev=ls.get('dv_evt');
-  $('#cartBox').innerHTML=L.length?L.map(l=>`<div class="ln"><span>${esc(l.nome)}<br><span class="muted small">${brl(l.preco)} cada</span></span><div class="qty"><button data-q="${esc(l.id)}" data-d="-1" aria-label="Tirar">−</button><span>${l.qtd}</span><button data-q="${esc(l.id)}" data-d="1" aria-label="Adicionar">+</button></div><strong class="nowrap">${brl(l.qtd*l.preco)}</strong></div>`).join('')
-   +`<div class="tot" style="margin-top:10px"><span>Total</span><span>${brl(t)}</span></div>`+(ev?`<div class="evt"><strong>Questionário da festa:</strong> ${esc(ev.tipo)}, ${esc(ev.convidados)} convidados, ${esc(ev.horas)} h, sugestão de ${esc(ev.litrosSugeridos)} L. <button class="btn ghost sm" id="evX" style="margin-top:6px">Remover</button></div>`:'')
-   :'<p class="muted">Sua sacola está vazia. Use a calculadora ou escolha no cardápio.</p>';
-  $('#ck').hidden=!L.length;const x=$('#evX');if(x)x.onclick=()=>{localStorage.removeItem('dv_evt');renderCart()};waLink()}
-function openDr(){$('#drawer').hidden=false;renderCart();$('#drClose').focus()}
-$('#bagBtn').onclick=openDr;$('#drClose').onclick=()=>$('#drawer').hidden=true;$('#drawer').onclick=e=>{if(e.target.id==='drawer')$('#drawer').hidden=true};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').hidden=true});
-function modo(){$('#endL').hidden=pick.modo!=='Entrega';$('#cEnd').required=pick.modo==='Entrega';waLink()}
-function hrsWarn(){const d=$('#cData').value,h=$('#cHora').value;let w='';if(d){const dt=new Date(d+'T12:00'),wd=dt.getDay();if(wd===0||wd===6)w='Fim de semana: a produção funciona de seg a sex, a equipe vai combinar a entrega com você.'}
-  if(!w&&h&&(h<'09:30'||h>'16:30'))w='Fora do horário de produção (9h30–16h30). A equipe confirma o horário pelo WhatsApp.';$('#hrsWarn').textContent=w}
-function form(){return{nome:$('#cNome').value.trim(),tel:$('#cTel').value.trim(),modo:pick.modo,end:pick.modo==='Entrega'?$('#cEnd').value.trim():'',data:$('#cData').value,hora:$('#cHora').value,pag:$('#cPag').value,obs:$('#cObs').value.trim()}}
-function txt(c,num){const L=lines(),ev=ls.get('dv_evt');let s=`Pedido Divus${num?' '+num:''}\n`+L.map(l=>`${l.qtd}x ${l.nome}`).join('\n')+`\nTotal: ${brl(L.reduce((a,l)=>a+l.qtd*l.preco,0))}\n${c.modo}${c.end?': '+c.end:''}\nData: ${c.data.split('-').reverse().join('/')} ${c.hora}\nPagamento: ${c.pag}\nNome: ${c.nome}`;
-  if(ev)s+=`\nFesta: ${ev.tipo}, ${ev.convidados} convidados, ${ev.horas} h`;if(c.obs)s+=`\nObs: ${c.obs}`;return s}
-function waLink(){$('#ckWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt(form()))}
-['#cNome','#cEnd','#cData','#cHora','#cPag','#cObs'].forEach(s=>$(s).addEventListener('input',()=>{waLink();hrsWarn()}));
-const t0=new Date();$('#cData').min=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,'0')}-${String(t0.getDate()).padStart(2,'0')}`;
-$('#ck').onsubmit=async e=>{e.preventDefault();const m=$('#ckMsg');m.hidden=false;m.textContent='Enviando…';$('#ckGo').disabled=true;
-  try{const r=await fetch('/api/pedidos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cliente:form(),itens:lines().map(l=>({id:l.id,qtd:l.qtd})),evento:ls.get('dv_evt')||null})});
-    const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.erro||'');
-    ls.set('dv_last',{id:d.id,num:d.num,token:d.token});cart={};try{localStorage.removeItem('dv_evt')}catch(_){};save();m.hidden=true;track()}
-  catch(err){m.textContent=(err.message||'Não deu para enviar agora.')+' Se preferir, mande pelo WhatsApp.'}$('#ckGo').disabled=false};
-/* acompanhamento */
-const ST={novo:'Recebido',preparo:'Em preparo',pronto:'Saiu / pronto',entregue:'Entregue',cancelado:'Cancelado'},ORD=['novo','preparo','pronto','entregue'];
-let trackT=null;function track(){const last=ls.get('dv_last');if(!last||!last.token)return;clearTimeout(trackT);
-  fetch(`/api/pedidos/${encodeURIComponent(last.id)}/status?token=${encodeURIComponent(last.token)}`).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const i=ORD.indexOf(d.status);
-    $('#track').hidden=false;$('#track').innerHTML=`<div class="evt"><strong>Pedido ${esc(d.num)}: ${esc(ST[d.status]||d.status)}</strong><div class="steps" style="margin:8px 0">${ORD.map((_,j)=>`<span class="${j<=i?'on':''}"></span>`).join('')}</div><span class="small muted">Atualiza sozinho. Dúvidas: WhatsApp (37) 9929-9553.</span></div>`;
-    if(d.status!=='entregue'&&d.status!=='cancelado')trackT=setTimeout(track,15000)}).catch(()=>{trackT=setTimeout(track,30000)})}
-/* galeria */
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>$('#gal').scrollBy({left:+b.dataset.g*250,behavior:'smooth'}));
-$('#gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('#gal').scrollBy({left:(e.key==='ArrowRight'?1:-1)*250,behavior:'smooth'})}});
-/* inicialização */
-modo();save();
-fetch('/api/cardapio').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(Array.isArray(d)&&d.length){menu=d;save()}}).catch(()=>{});
-track();
+/* ===== CONFIG ===== */
+const WA = '553799299553';
+const wa = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = n => 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } }, del(k) { try { localStorage.removeItem(k) } catch (e) { } } };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const setWa = () => $$('[data-wa]').forEach(a => a.href = wa(a.dataset.wa));
+
+let menu = [
+  { id: 'c50', nome: 'Chope 50L', desc: 'Chope Pilsen Divüs Puro Malte', litros: 50, preco: 550, ativo: true, img: 'img/chope50.jpg' },
+  { id: 'c30', nome: 'Chope 30L', desc: 'Chope Pilsen Divüs Puro Malte', litros: 30, preco: 380, ativo: true, img: 'img/chope30.jpg' }];
+let cart = ls.get('dv_cart') || {};
+
+/* ===== Chips ===== */
+const pick = { tipo: 'Aniversário', perfil: 'medio', extras: new Set(), modo: 'Entrega' };
+$$('.chips[data-k]').forEach(g => {
+  const k = g.dataset.k, multi = k === 'extras';
+  const sync = () => [...g.querySelectorAll('button')].forEach(x => x.setAttribute('aria-pressed', multi ? pick.extras.has(x.dataset.v) : pick[k] === x.dataset.v));
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (multi) pick.extras.has(b.dataset.v) ? pick.extras.delete(b.dataset.v) : pick.extras.add(b.dataset.v); else pick[k] = b.dataset.v;
+    sync(); k === 'modo' ? modo() : calc(); });
+  sync();
+});
+
+/* ===== Cardápio ===== */
+function renderMenu() {
+  $('#menu').innerHTML = menu.filter(m => m.ativo).map(m => `<article class="keg rv-k">
+    <div class="ph">${/^img\/[\w.-]+$/.test(m.img || '') ? `<img src="${esc(m.img)}" alt="${esc(m.nome)}" loading="lazy">` : ''}${m.litros ? `<span class="lt">${esc(m.litros)} L</span>` : ''}</div>
+    <div class="bd"><h3>${esc(m.nome)}</h3><span style="color:var(--mut)">${esc(m.desc)}</span><span class="pr">${brl(m.preco)}</span>
+    <div class="row">${cart[m.id] ? `<div class="qty"><button type="button" data-q="${esc(m.id)}" data-d="-1" aria-label="Tirar um">−</button><span>${cart[m.id]}</span><button type="button" data-q="${esc(m.id)}" data-d="1" aria-label="Adicionar mais um">+</button></div>` : `<button class="btn sm" type="button" data-q="${esc(m.id)}" data-d="1">Adicionar ao pedido</button>`}
+    <a class="btn sm wa" target="_blank" rel="noopener" href="${esc(wa(`Olá! Quero pedir ${m.nome} (${m.desc}) de ${brl(m.preco)}.`))}"><svg><use href="#wa"/></svg>Pedir no WhatsApp</a></div></div></article>`).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  const id = b.dataset.q; cart[id] = Math.max(0, (cart[id] || 0) + (+b.dataset.d)); if (!cart[id]) delete cart[id];
+  save(); if (+b.dataset.d > 0 && window.gsap && !reduce) gsap.fromTo('#bagN', { scale: 1.8 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
+});
+const lines = () => Object.entries(cart).map(([id, q]) => { const m = menu.find(x => x.id === id); return m && q ? { id, nome: m.nome, qtd: q, preco: m.preco, litros: m.litros } : null; }).filter(Boolean);
+function save() { ls.set('dv_cart', cart); const n = lines().reduce((s, l) => s + l.qtd, 0); $('#bagN').textContent = n; $('#bagN').dataset.n = n; renderMenu(); renderCart(); }
+
+/* ===== Calculadora ===== */
+function combo(need) {
+  const ks = menu.filter(m => m.ativo && m.litros > 0).sort((a, b) => b.litros - a.litros); if (!ks.length) return [];
+  let best = null; const rec = (i, acc, l) => { if (l >= need) { const n = acc.reduce((s, x) => s + x, 0); if (!best || l < best.l || (l === best.l && n < best.n)) best = { l, n, acc: acc.slice() }; return; }
+    if (i >= ks.length) return; const mx = Math.ceil((need - l) / ks[i].litros); for (let c = mx; c >= 0; c--) { acc[i] = c; rec(i + 1, acc, l + c * ks[i].litros); } acc[i] = 0; };
+  rec(0, ks.map(() => 0), 0); return best ? ks.map((k, i) => ({ k, q: best.acc[i] })).filter(x => x.q) : [];
+}
+let calcRes = null, shownL = 0;
+function calc() {
+  const conv = Math.max(1, +$('#qConv').value || 1), h = Math.min(16, Math.max(1, +$('#qHoras').value || 1)), pct = +$('#qPct').value; $('#qPctL').textContent = pct + '%';
+  const rate = { leve: .35, medio: .5, forte: .7 }[pick.perfil]; let L = conv * pct / 100 * h * rate;
+  if (pick.extras.has('calor')) L *= 1.15; if (pick.extras.has('outras')) L *= .8; L = Math.ceil(L * 1.1);
+  const c = combo(L), tot = c.reduce((s, x) => s + x.q * x.k.litros, 0), bebem = Math.max(1, Math.round(conv * pct / 100));
+  const ch = Math.max(1, Math.ceil(bebem / 80)), copos = Math.ceil(conv * 3 / 100) * 100, valor = c.reduce((s, x) => s + x.q * x.k.preco, 0);
+  const alvo = tot || L;
+  if (window.gsap && !reduce) { const o = { v: shownL }; gsap.to(o, { v: alvo, duration: .6, ease: 'power2.out', onUpdate: () => $('#rL').textContent = Math.round(o.v) }); } else $('#rL').textContent = alvo;
+  shownL = alvo;
+  $('#rTipo').textContent = pick.tipo === 'Outro' ? 'sua festa' : pick.tipo.toLowerCase();
+  $('#rKegs').innerHTML = c.map(x => `<div>${x.q}× ${esc(x.k.litros)} L<small>${esc(x.k.nome)} · ${brl(x.q * x.k.preco)}</small></div>`).join('') || '<span>Nenhum barril disponível agora.</span>';
+  $('#rPP').textContent = (tot / bebem || 0).toLocaleString('pt-BR', { maximumFractionDigits: 1 }); $('#rCh').textContent = ch; $('#rCopos').textContent = copos;
+  $('#rObs').textContent = `Conta: ${bebem} pessoas bebendo × ${h} h × ${rate.toLocaleString('pt-BR')} L por hora, com 10% de folga. Precisa de ${L} L; a combinação entrega ${tot} L${valor ? `, total de ${brl(valor)}` : ''}.`;
+  const evento = { tipo: pick.tipo, convidados: conv, horas: h, pctBebem: pct, perfil: pick.perfil, extras: [...pick.extras], litrosNecessarios: L, litrosSugeridos: tot, chopeiras: ch, copos };
+  calcRes = { c, evento };
+  $('#rWa').href = wa(`Olá! Usei a calculadora do site da Divus Beer.\nFesta: ${pick.tipo}, ${conv} convidados, ${h} h.\nSugestão: ${tot} L (${c.map(x => `${x.q}x ${x.k.nome}`).join(' + ')})${valor ? `, ${brl(valor)}` : ''}.\nQuero fazer o pedido!`);
+}
+['#qConv', '#qHoras', '#qPct'].forEach(s => $(s).addEventListener('input', calc));
+$('#rAdd').onclick = () => { if (!calcRes || !calcRes.c.length) return; cart = {}; calcRes.c.forEach(x => cart[x.k.id] = x.q); ls.set('dv_evt', calcRes.evento); save(); openDr(); };
+
+/* ===== Sacola e checkout ===== */
+const dr = $('#drawer');
+function openDr() { dr.hidden = false; document.body.style.overflow = 'hidden'; renderCart(); if (window.gsap && !reduce) gsap.from('.pane', { x: 80, opacity: 0, duration: .4, ease: 'power3.out' }); $('#drClose').focus(); }
+function closeDr() { dr.hidden = true; document.body.style.overflow = ''; }
+$('#bagBtn').onclick = openDr; $$('[data-open-bag]').forEach(a => a.onclick = e => { e.preventDefault(); openDr(); });
+$('#drClose').onclick = closeDr; dr.onclick = e => { if (e.target === dr) closeDr(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dr.hidden) closeDr(); });
+function renderCart() {
+  const L = lines(), t = L.reduce((s, l) => s + l.qtd * l.preco, 0), ev = ls.get('dv_evt');
+  $('#cartBox').innerHTML = L.length ? L.map(l => `<div class="ln"><div><b>${esc(l.nome)}</b><br><small>${brl(l.preco)} cada · ${brl(l.qtd * l.preco)}</small></div><div class="qty"><button type="button" data-q="${esc(l.id)}" data-d="-1" aria-label="Tirar um">−</button><span>${l.qtd}</span><button type="button" data-q="${esc(l.id)}" data-d="1" aria-label="Adicionar mais um">+</button></div></div>`).join('')
+    + `<div class="tot" style="margin-top:.8rem"><span>Total</span><span>${brl(t)}</span></div>`
+    + (ev ? `<p class="note" style="margin-top:.8rem"><b>Questionário da festa:</b> ${esc(ev.tipo)}, ${esc(ev.convidados)} convidados, ${esc(ev.horas)} h, sugestão de ${esc(ev.litrosSugeridos)} L. <a href="#" id="evX">Remover</a></p>` : '')
+    : '<p class="note">Seu pedido está vazio. Use a calculadora ou escolha um barril.</p>';
+  $('#ck').hidden = !L.length; const x = $('#evX'); if (x) x.onclick = e => { e.preventDefault(); ls.del('dv_evt'); renderCart(); };
+  waLink();
+}
+function modo() { $('#endL').hidden = pick.modo !== 'Entrega'; waLink(); }
+function hrsWarn() {
+  const d = $('#cData').value, h = $('#cHora').value; let w = '';
+  if (d) { const wd = new Date(d + 'T12:00').getDay(); if (wd === 0 || wd === 6) w = 'Fim de semana: a produção funciona de seg a sex. A equipe vai combinar a entrega com você.'; }
+  if (!w && h && (h < '09:30' || h > '16:30')) w = 'Fora do horário de produção (9h30–16h30). A equipe confirma o horário pelo WhatsApp.';
+  $('#hrsWarn').hidden = !w; $('#hrsWarn').textContent = w;
+}
+const form = () => ({ nome: $('#cNome').value.trim(), tel: $('#cTel').value.trim(), modo: pick.modo, end: pick.modo === 'Entrega' ? $('#cEnd').value.trim() : '', data: $('#cData').value, hora: $('#cHora').value, pag: $('#cPag').value, obs: $('#cObs').value.trim() });
+function txt(c, num) {
+  const L = lines(), ev = ls.get('dv_evt');
+  let s = `Olá! Pedido Divus Beer${num ? ' ' + num : ''}\n` + L.map(l => `${l.qtd}x ${l.nome}`).join('\n') + `\nTotal: ${brl(L.reduce((a, l) => a + l.qtd * l.preco, 0))}\n${c.modo}${c.end ? ': ' + c.end : ''}\nData: ${c.data ? c.data.split('-').reverse().join('/') : 'a combinar'} ${c.hora}\nPagamento: ${c.pag}\nNome: ${c.nome}`;
+  if (ev) s += `\nFesta: ${ev.tipo}, ${ev.convidados} convidados, ${ev.horas} h`; if (c.obs) s += `\nObs: ${c.obs}`; return s;
+}
+function waLink() { $('#ckWa').href = wa(txt(form())); }
+['#cNome', '#cTel', '#cEnd', '#cData', '#cHora', '#cPag', '#cObs'].forEach(s => $(s).addEventListener('input', () => { waLink(); hrsWarn(); }));
+{ const t = new Date(); $('#cData').min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; }
+$('#ck').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('#ckMsg'); m.hidden = false; const c = form();
+  const falta = [!c.nome && 'nome', c.tel.replace(/\D/g, '').length < 10 && 'WhatsApp com DDD', c.modo === 'Entrega' && !c.end && 'endereço', !c.data && 'data', !c.hora && 'horário'].filter(Boolean);
+  if (falta.length) { m.textContent = 'Falta preencher: ' + falta.join(', ') + '.'; return; }
+  m.textContent = 'Enviando…'; $('#ckGo').disabled = true;
+  try {
+    const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cliente: c, itens: lines().map(l => ({ id: l.id, qtd: l.qtd })), evento: ls.get('dv_evt') || null }) });
+    const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.erro || '');
+    ls.set('dv_last', { id: d.id, num: d.num, token: d.token, nome: c.nome, total: d.total }); cart = {}; ls.del('dv_evt'); save(); m.hidden = true; track();
+  } catch (err) { m.textContent = (err.message || 'Não deu para enviar agora.') + ' Use o botão verde para mandar pelo WhatsApp.'; }
+  $('#ckGo').disabled = false;
+});
+
+/* ===== Acompanhamento ===== */
+const ST = { novo: 'Recebido', preparo: 'Em preparo', pronto: 'Saiu / pronto', entregue: 'Entregue', cancelado: 'Cancelado' }, ORD = ['novo', 'preparo', 'pronto', 'entregue'];
+let trackT = null;
+function track() {
+  const last = ls.get('dv_last'); clearTimeout(trackT); if (!last || !last.token) return;
+  fetch(`/api/pedidos/${encodeURIComponent(last.id)}/status?token=${encodeURIComponent(last.token)}`).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) { $('#track').innerHTML = ''; return; }
+    const i = ORD.indexOf(d.status), fim = d.status === 'entregue' || d.status === 'cancelado';
+    $('#track').innerHTML = `<div class="note" style="display:grid;gap:.6rem"><b style="font-size:1.1rem">Pedido ${esc(d.num)}: ${esc(ST[d.status] || d.status)}</b>${d.status === 'cancelado' ? '' : `<div class="bar">${ORD.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</div>`}
+      <a class="btn sm wa" target="_blank" rel="noopener" href="${esc(wa(`Olá! Fiz o pedido ${d.num} pelo site da Divus Beer${last.nome ? ', no nome de ' + last.nome : ''}.`))}"><svg><use href="#wa"/></svg>Falar sobre o pedido</a>
+      <span>${fim ? '<a href="#" id="trkX">Esconder</a>' : 'O status atualiza sozinho.'}</span></div>`;
+    const x = $('#trkX'); if (x) x.onclick = ev => { ev.preventDefault(); ls.del('dv_last'); $('#track').innerHTML = ''; };
+    if (!fim) trackT = setTimeout(track, 15000);
+  }).catch(() => { trackT = setTimeout(track, 30000); });
+}
+
+/* ===== FAQ ===== */
+const FAQ = [
+  ['Qual chope vocês vendem?', 'Chope Pilsen Divüs Puro Malte, em barris de 30 litros (R$ 380,00) e de 50 litros (R$ 550,00).'],
+  ['Quanto chope preciso para a minha festa?', 'Use a calculadora acima: informe os convidados, as horas e o perfil da galera, e ela sugere os litros e a combinação de barris.'],
+  ['Como faço o pedido?', 'Pelo WhatsApp (37) 9929-9553 ou pelo site, no botão Pedido. A equipe confirma os detalhes com você pelo WhatsApp.'],
+  ['Qual é o horário de produção?', 'De segunda a sexta, das 9h30 às 16h30. Para festas no fim de semana, combine a entrega com a equipe pelo WhatsApp.']
+];
+$('#faq').innerHTML = FAQ.map(([q, a], i) => `<div class="q rv"><button type="button" aria-expanded="false" aria-controls="fa${i}">${q}</button><div class="a" id="fa${i}"><p>${a}</p></div></div>`).join('');
+$$('.q button').forEach(b => b.onclick = () => {
+  const open = b.getAttribute('aria-expanded') === 'true', p = b.nextElementSibling; b.setAttribute('aria-expanded', !open);
+  if (window.gsap) gsap.to(p, { height: open ? 0 : 'auto', duration: reduce ? 0 : .4, ease: 'power2.inOut' }); else p.style.height = open ? '0' : 'auto';
+});
+
+/* ===== Menu mobile e diversos ===== */
+const burger = $('#burger'), nav = $('#nav');
+burger.onclick = () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; };
+$$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); document.body.style.overflow = ''; }));
+$('#yr').textContent = new Date().getFullYear();
+setWa(); modo(); save(); calc(); track();
+fetch('/api/cardapio').then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (Array.isArray(d) && d.length) { menu = d; for (const id in cart) if (!menu.some(m => m.id === id)) delete cart[id]; save(); calc(); if (window.ScrollTrigger) ScrollTrigger.refresh(); } }).catch(() => { });
+
+/* ===== GSAP ===== */
+if (window.gsap && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  // Header fica sólido ao rolar
+  ScrollTrigger.create({ start: 40, onUpdate: s => $('#hd').classList.toggle('solid', s.scroll() > 40) });
+  // Entrada do hero
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .from('#hd .wrap > *', { y: -30, opacity: 0, stagger: .08, duration: .6, clearProps: 'transform,opacity' })
+    .from('.h-l', { yPercent: 110, opacity: 0, rotate: 4, stagger: .15, duration: 1 }, '-=.3')
+    .from('.h-in', { y: 30, opacity: 0, stagger: .12, duration: .7 }, '-=.6')
+    .from('.cue', { opacity: 0, duration: .6 }, '-=.2');
+  gsap.to('.cue i', { y: 14, opacity: 0, duration: 1.2, repeat: -1, ease: 'power1.in' });
+  // Parallax da foto do hero
+  gsap.to('#heroBg', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // Bolhas de chope subindo
+  const bw = $('#bubbles');
+  for (let i = 0; i < 22; i++) {
+    const b = document.createElement('span'), s = gsap.utils.random(6, 22); b.className = 'bub';
+    Object.assign(b.style, { width: s + 'px', height: s + 'px', left: gsap.utils.random(0, 100) + '%' }); bw.append(b);
+    gsap.to(b, { y: () => -innerHeight - 60, x: `+=${gsap.utils.random(-40, 40)}`, duration: gsap.utils.random(6, 13), repeat: -1, delay: gsap.utils.random(0, 10), ease: 'none' });
+  }
+  // Faixa rolando infinita
+  gsap.to('#track', { xPercent: -50, duration: 22, ease: 'none', repeat: -1 });
+  // Revelações ao rolar
+  ScrollTrigger.batch('.rv', { start: 'top 88%', once: true, onEnter: els => gsap.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: .12, duration: .8, ease: 'power2.out' }) });
+  ScrollTrigger.create({ trigger: '#menu', start: 'top 85%', once: true, onEnter: () => gsap.fromTo('.rv-k', { y: 60, opacity: 0, rotate: -2 }, { y: 0, opacity: 1, rotate: 0, stagger: .15, duration: .9, ease: 'back.out(1.4)' }) });
+  // Galeria anda na horizontal com a rolagem
+  gsap.fromTo('#gal', { x: 0 }, { x: () => -Math.max(0, $('#gal').scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.casa', start: 'top 70%', end: 'bottom 20%', scrub: 1, invalidateOnRefresh: true } });
+  // CTA final
+  gsap.from('#ctaT', { scale: .7, opacity: 0, duration: 1, ease: 'elastic.out(1,.6)', scrollTrigger: { trigger: '.cta', start: 'top 75%' } });
+  // Botão flutuante do WhatsApp
+  gsap.from('#fab .ic', { scale: 0, rotate: -180, duration: .8, delay: 1.2, ease: 'back.out(2)' });
+  $$('#fab .ring').forEach((r, i) => gsap.fromTo(r, { scale: 1, opacity: .7 }, { scale: 1.8, opacity: 0, duration: 2, repeat: -1, delay: i, ease: 'power1.out' }));
+  gsap.timeline({ repeat: -1, repeatDelay: 7, delay: 4 }).to('#fab .ic', { rotate: 14, duration: .1, repeat: 5, yoyo: true, ease: 'sine.inOut' }).set('#fab .ic', { rotate: 0 });
+  const tip = gsap.timeline({ paused: true }).to('#fabTip', { opacity: 1, x: 0, duration: .35, ease: 'power2.out' });
+  $('#fab').addEventListener('mouseenter', () => tip.play()); $('#fab').addEventListener('mouseleave', () => tip.reverse());
+  gsap.delayedCall(3, () => { tip.play(); gsap.delayedCall(3.5, () => tip.reverse()); });
+  // Botões verdes reagem ao passar o mouse
+  $$('.btn.wa').forEach(b => { b.addEventListener('mouseenter', () => gsap.to(b, { scale: 1.05, duration: .2, overwrite: 'auto' })); b.addEventListener('mouseleave', () => gsap.to(b, { scale: 1, duration: .2, overwrite: 'auto', clearProps: 'scale' })); });
+} else {
+  addEventListener('scroll', () => $('#hd').classList.toggle('solid', scrollY > 40), { passive: true });
+  $('#hd').classList.add('solid'); $('#gal').parentElement.style.overflowX = 'auto';
+}
 }
 </script>
 </body>
