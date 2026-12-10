@@ -28,6 +28,18 @@ input,textarea{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:9p
 .oc.new{border:2px solid var(--rd);animation:pulse 1.4s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 6px #d33a1c44}}
 .oc .h{display:flex;justify-content:space-between;gap:8px;font:700 19px "Barlow Condensed"}.oc ul{margin:0;padding-left:18px}
 .evt{background:var(--bg2);border-radius:10px;padding:8px 10px;font-size:14px}
+.org{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--bg2)}.org.wa{background:#25d36633;color:inherit}.org.man{background:#7c3aed33}
+.modal{position:fixed;inset:0;z-index:60;background:#000a;display:grid;place-items:center;padding:12px}
+.mbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;width:min(860px,100%);max-height:calc(100vh - 24px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.mtop,.mfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;flex-wrap:wrap}.mtop{border-bottom:1px solid var(--line)}.mfoot{border-top:1px solid var(--line)}
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);overflow:hidden}
+.pick,.mform{overflow-y:auto;padding:14px 18px}.pick{border-right:1px solid var(--line)}
+.pi{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.pi .n{flex:1}.pi .n small{display:block;color:var(--mute)}
+.stp{display:inline-flex;align-items:center;gap:4px}.stp button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 19px Barlow;cursor:pointer}.stp input{width:56px;min-height:40px;text-align:center;padding:4px}
+.mform{display:grid;gap:10px;align-content:start}.mform label{font-weight:500;font-size:14px;display:grid;gap:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:0 12px;min-height:40px;font:600 15px Barlow;cursor:pointer}.chips button[aria-pressed=true]{background:var(--fire);color:#1a0d04;border-color:transparent}
+@media(max-width:720px){.mbody{grid-template-columns:1fr;overflow-y:auto}.pick,.mform{overflow:visible}.pick{border-right:0;border-bottom:1px solid var(--line)}}
 .acts{display:flex;flex-wrap:wrap;gap:6px}
 .ed{display:grid;grid-template-columns:2fr 3fr 80px 110px 140px 60px 44px;gap:8px;align-items:center;margin-bottom:8px}
 @media(max-width:800px){.ed{grid-template-columns:1fr 1fr}.ed .hd{display:none}}
@@ -43,11 +55,29 @@ input,textarea{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:9p
   <div class="muted small" id="lMsg"></div>
 </form>
 
+<div class="modal" id="nm" hidden role="dialog" aria-modal="true" aria-labelledby="nmT"><div class="mbox">
+ <div class="mtop"><h1 id="nmT" style="font-size:28px">Lançar pedido</h1><button class="btn ghost" id="nmX" type="button">Fechar</button></div>
+ <div class="mbody">
+  <div class="pick" id="nmItens"></div>
+  <form class="mform" id="nmF" novalidate>
+   <div><span style="font-size:14px;font-weight:500">Pedido chegou por</span><div class="chips" data-nk="canal" style="margin-top:4px"><button type="button" data-v="WhatsApp">WhatsApp</button><button type="button" data-v="Telefone">Telefone</button><button type="button" data-v="Balcão">Balcão</button><button type="button" data-v="Instagram">Instagram</button></div></div>
+   <div class="g2"><label>Nome do cliente<input id="nmNome"></label><label>Telefone / WhatsApp<input id="nmTel" inputmode="tel"></label></div>
+   <div class="chips" data-nk="modo"><button type="button" data-v="Entrega">Entrega</button><button type="button" data-v="Retirada">Retirada</button></div>
+   <label id="nmEndL">Endereço<input id="nmEnd"></label>
+   <div class="g2"><label>Data<input id="nmData" type="date"></label><label>Horário<input id="nmHora" type="time"></label></div>
+   <label>Pagamento<select id="nmPag" style="font:16px Barlow;min-height:46px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
+   <label>Observações<textarea id="nmObs" rows="2" style="font:16px Barlow;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"></textarea></label>
+   <div><span style="font-size:14px;font-weight:500">Entra na coluna</span><div class="chips" data-nk="status" style="margin-top:4px"><button type="button" data-v="novo">Novos</button><button type="button" data-v="preparo">Em preparo</button></div></div>
+  </form>
+ </div>
+ <div class="mfoot"><strong style="font:700 24px 'Barlow Condensed'">Total: <span id="nmTot">R$ 0,00</span></strong><span id="nmMsg" class="muted small"></span><button class="btn" id="nmGo" type="button">Lançar pedido</button></div>
+</div></div>
 <main id="app" hidden>
   <div class="top">
     <img src="img/logo.jpg" alt=""><h1>Pedidos</h1>
     <button class="btn ghost" data-tab="ped" aria-pressed="true">Pedidos</button>
     <button class="btn ghost" data-tab="edit" aria-pressed="false">Cardápio</button>
+    <button class="btn" id="novoBtn">+ Novo pedido</button>
     <button class="btn ghost" id="snd">Ativar alerta sonoro</button>
     <span class="small muted" id="conn">Conectando…</span>
     <span style="margin-left:auto;display:flex;gap:8px"><a class="btn ghost" href="/" target="_blank">Ver site</a><button class="btn ghost" id="sair">Sair</button></span>
@@ -89,7 +119,7 @@ async function load(){try{orders=await api('/api/admin/pedidos');render()}catch(
 /* tempo real */
 function live(){es&&es.close();es=new EventSource('/api/admin/eventos');
   es.addEventListener('ola',()=>{$('#conn').textContent='● Ao vivo';$('#pMsg').hidden=true});
-  es.addEventListener('novo',e=>{const o=JSON.parse(e.data);if(!orders.some(x=>x.id===o.id))orders.unshift(o);beep();render()});
+  es.addEventListener('novo',e=>{const o=JSON.parse(e.data);if(!orders.some(x=>x.id===o.id)){orders.unshift(o);if(o.cliente?.origem!=='manual')beep()}render()});
   es.addEventListener('status',e=>{const d=JSON.parse(e.data),o=orders.find(x=>x.id===d.id);if(o){o.status=d.status;o.atualizado=d.atualizado;render()}});
   es.onerror=()=>{$('#conn').textContent='Reconectando…';fetch('/api/admin/eu').then(r=>r.json()).then(d=>{if(!d.logado)showLogin()}).catch(()=>{})};
   es.onopen=()=>load()}
@@ -107,11 +137,12 @@ function render(){const today=new Date().toDateString(),hj=orders.filter(o=>new 
   $('#board').innerHTML=cols.map(([k,t])=>{const os=orders.filter(o=>k==='fim'?(o.status==='entregue'||o.status==='cancelado'):o.status===k).slice(0,k==='fim'?30:999);
     if(k!=='fim')os.sort((a,b)=>String(a.cliente?.data+a.cliente?.hora).localeCompare(String(b.cliente?.data+b.cliente?.hora)));
     return`<div class="col"><h2>${t}<span>${os.length}</span></h2>${os.map(card).join('')||'<p class="muted small" style="padding:4px">Nada aqui.</p>'}</div>`}).join('')}
+function origemTag(c){return c.origem==='whatsapp'?'<span class="org wa">Site → WhatsApp</span>':c.origem==='manual'?`<span class="org man">Lançado · ${esc(c.canal||'equipe')}</span>`:'<span class="org">Pelo site</span>'}
 function card(o){const c=o.cliente||{},ev=o.evento,tel=String(c.tel||'').replace(/\D/g,''),nx={novo:['preparo','Aceitar'],preparo:['pronto','Pronto / saiu'],pronto:['entregue','Concluir']}[o.status];
   return`<div class="oc ${o.status==='novo'?'new':''}"><div class="h"><span>${esc(o.num)} · ${esc(c.nome)}</span><span>${brl(o.total)}</span></div>
-  <div class="small muted">Feito ${new Date(o.criado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${esc(ST[o.status]||o.status)}</div>
+  ${origemTag(c)}<div class="small muted">Feito ${new Date(o.criado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${esc(ST[o.status]||o.status)}</div>
   <ul>${(o.itens||[]).map(i=>`<li>${esc(i.qtd)}× ${esc(i.nome)}</li>`).join('')}</ul>
-  <div class="small"><strong>${esc(c.modo)}: ${esc(String(c.data||'').split('-').reverse().join('/'))} às ${esc(c.hora)}</strong>${c.end?'<br>'+esc(c.end):''}<br>${esc(c.pag)} · ${esc(c.tel)}${c.obs?'<br>Obs: '+esc(c.obs):''}</div>
+  <div class="small"><strong>${esc(c.modo)}: ${esc(String(c.data||'').split('-').reverse().join('/'))} às ${esc(c.hora)}</strong>${c.end?'<br>'+esc(c.end):''}<br>${esc(c.pag)}${c.tel?' · '+esc(c.tel):''}${c.obs?'<br>Obs: '+esc(c.obs):''}</div>
   ${ev?`<div class="evt">${esc(ev.tipo)} · ${esc(ev.convidados)} convidados · ${esc(ev.horas)} h · ${esc(ev.pctBebem)}% bebem · perfil ${esc(ev.perfil)}${(ev.extras||[]).length?' · '+esc(ev.extras.join(', ')):''}<br>Precisa ~${esc(ev.litrosNecessarios)} L · sugerido ${esc(ev.litrosSugeridos)} L · ${esc(ev.chopeiras)} chopeira(s)${ev.copos?' · '+esc(ev.copos)+' copos':''}</div>`:''}
   <div class="acts">${nx?`<button class="btn" data-st="${esc(o.id)}" data-v="${nx[0]}">${nx[1]}</button>`:''}${o.status!=='cancelado'&&o.status!=='entregue'?`<button class="btn ghost" data-st="${esc(o.id)}" data-v="cancelado">Recusar</button>`:''}${tel?`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${tel.length<=11?'55':''}${tel}">WhatsApp</a>`:''}</div></div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-st]');if(!b)return;b.disabled=true;
@@ -130,6 +161,29 @@ $('#edRows').addEventListener('input',e=>{const r=e.target.closest('.ed'),f=e.ta
 $('#edRows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){edList.splice(+d.dataset.del,1);renderEd()}});
 $('#edAdd').onclick=()=>{edList.push({id:'i'+Date.now().toString(36),nome:'Novo item',desc:'',litros:0,preco:0,ativo:true,img:''});renderEd()};
 $('#edSave').onclick=async()=>{$('#edMsg').textContent='Salvando…';try{edList=await api('/api/admin/cardapio',{method:'PUT',body:JSON.stringify({itens:edList})});renderEd();$('#edMsg').textContent='Cardápio salvo. O site já mostra a versão nova.'}catch(e){$('#edMsg').textContent='Não salvou: '+e.message}};
+
+/* lançar pedido manual (ex.: chegou direto no WhatsApp) */
+const nm={itens:{},canal:'WhatsApp',modo:'Entrega',status:'preparo'};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function nmSync(){document.querySelectorAll('[data-nk]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',nm[g.dataset.nk]===b.dataset.v)));$('#nmEndL').hidden=nm.modo!=='Entrega'}
+document.querySelectorAll('[data-nk]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nm[g.dataset.nk]=b.dataset.v;nmSync()}));
+function nmAbrir(){nm.itens={};['#nmNome','#nmTel','#nmEnd','#nmObs'].forEach(s=>$(s).value='');const d=new Date(Date.now()+60*60000);$('#nmData').value=ymd(d);$('#nmHora').value=`${String(d.getHours()).padStart(2,'0')}:00`;
+  $('#nmMsg').textContent='';nmSync();nmItens();$('#nm').hidden=false;$('#nmNome').focus()}
+function nmFechar(){$('#nm').hidden=true}
+$('#novoBtn').onclick=nmAbrir;$('#nmX').onclick=nmFechar;$('#nm').onclick=e=>{if(e.target.id==='nm')nmFechar()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#nm').hidden)nmFechar()});
+function nmItens(){$('#nmItens').innerHTML=edList.map(m=>{const n=nm.itens[m.id]||0;return`<div class="pi"><span class="n">${esc(m.nome)}<small>${brl(m.preco)}${m.ativo?'':' · inativo no site'}</small></span><span class="stp"><button type="button" data-nq="${esc(m.id)}" data-d="-1" aria-label="Tirar">−</button><input data-nv="${esc(m.id)}" value="${n}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-nq="${esc(m.id)}" data-d="1" aria-label="Adicionar">+</button></span></div>`}).join('')||'<p class="muted">Cardápio vazio.</p>';
+  $('#nmTot').textContent=brl(Object.entries(nm.itens).reduce((s,[id,q])=>s+q*((edList.find(m=>m.id===id)||{}).preco||0),0))}
+$('#nmItens').addEventListener('click',e=>{const b=e.target.closest('[data-nq]');if(!b)return;const id=b.dataset.nq;nm.itens[id]=Math.max(0,(nm.itens[id]||0)+(+b.dataset.d));if(!nm.itens[id])delete nm.itens[id];nmItens()});
+$('#nmItens').addEventListener('change',e=>{const i=e.target.closest('[data-nv]');if(!i)return;const v=Math.max(0,Math.min(50,parseInt(i.value)||0));if(v)nm.itens[i.dataset.nv]=v;else delete nm.itens[i.dataset.nv];nmItens()});
+$('#nmGo').onclick=async()=>{const itens=Object.entries(nm.itens).map(([id,qtd])=>({id,qtd}));
+  if(!itens.length){$('#nmMsg').textContent='Escolha pelo menos um barril.';return}
+  if(!$('#nmNome').value.trim()){$('#nmMsg').textContent='Falta o nome do cliente.';$('#nmNome').focus();return}
+  const cliente={nome:$('#nmNome').value,tel:$('#nmTel').value,canal:nm.canal,modo:nm.modo,end:$('#nmEnd').value,data:$('#nmData').value,hora:$('#nmHora').value,pag:$('#nmPag').value,obs:$('#nmObs').value};
+  $('#nmGo').disabled=true;$('#nmMsg').textContent='Lançando…';
+  try{const d=await api('/api/admin/pedidos',{method:'POST',body:JSON.stringify({cliente,itens,status:nm.status})});nmFechar();await load();$('#pMsg').hidden=false;$('#pMsg').textContent=`Pedido ${d.num} lançado (${brl(d.total)}).`;setTimeout(()=>$('#pMsg').hidden=true,4000)}
+  catch(e){if(e.message!=='login')$('#nmMsg').textContent=e.message}
+  $('#nmGo').disabled=false};
 
 fetch('/api/admin/eu').then(r=>r.json()).then(d=>d.logado?start():showLogin()).catch(showLogin);
 }

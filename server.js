@@ -20,6 +20,7 @@ app.get('/painel', (req, res) => res.sendFile(path.join(__dirname, 'public', 'pa
 /* ---------- utilidades ---------- */
 const txt = (v, max) => String(v ?? '').trim().slice(0, max);
 const int = (v, min, max) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min; };
+const CANAIS = ['WhatsApp', 'Telefone', 'Balcão', 'Instagram'];
 const STATUS = ['novo', 'preparo', 'pronto', 'entregue', 'cancelado'];
 const PAGAMENTOS = ['Pix', 'Cartão na entrega', 'Dinheiro'];
 
@@ -105,28 +106,32 @@ app.put('/api/admin/cardapio', exigeLogin, (req, res) => {
 });
 
 /* ---------- pedidos (cliente) ---------- */
-app.post('/api/pedidos', (req, res) => {
-  const b = req.body || {}, c = b.cliente || {};
+// Monta e confere um pedido. manual = lançado pela equipe no painel.
+function montarPedido(b, manual) {
+  const c = b.cliente || {};
   const cliente = {
     nome: txt(c.nome, 100), tel: txt(c.tel, 30), modo: c.modo === 'Retirada' ? 'Retirada' : 'Entrega',
     end: txt(c.end, 300), data: txt(c.data, 10), hora: txt(c.hora, 5),
-    pag: PAGAMENTOS.includes(c.pag) ? c.pag : 'Pix', obs: txt(c.obs, 500)
+    pag: PAGAMENTOS.includes(c.pag) ? c.pag : 'Pix', obs: txt(c.obs, 500),
+    // origem: 'site' (enviado pelo site), 'whatsapp' (site que abriu o WhatsApp) ou 'manual' (equipe)
+    origem: manual ? 'manual' : b.canal === 'whatsapp' ? 'whatsapp' : 'site',
+    canal: manual ? (CANAIS.includes(c.canal) ? c.canal : CANAIS[0]) : ''
   };
   const erros = [];
   if (!cliente.nome) erros.push('nome');
-  if (cliente.tel.replace(/\D/g, '').length < 10) erros.push('WhatsApp com DDD');
-  if (cliente.modo === 'Entrega' && !cliente.end) erros.push('endereço');
+  if (!manual && cliente.tel.replace(/\D/g, '').length < 10) erros.push('WhatsApp com DDD');
+  if (!manual && cliente.modo === 'Entrega' && !cliente.end) erros.push('endereço');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(cliente.data)) erros.push('data');
   if (!/^\d{2}:\d{2}$/.test(cliente.hora)) erros.push('horário');
 
   // Preços sempre vêm do banco, nunca do navegador do cliente
-  const menu = new Map(db.cardapio(true).map(m => [m.id, m]));
+  const menu = new Map(db.cardapio(!manual).map(m => [m.id, m])); // a equipe pode lançar item esgotado
   const itens = (Array.isArray(b.itens) ? b.itens : []).slice(0, 30).map(i => {
     const m = menu.get(String(i.id)); const qtd = int(i.qtd, 0, 50);
     return m && qtd ? { id: m.id, nome: m.nome, qtd, preco: m.preco, litros: m.litros } : null;
   }).filter(Boolean);
   if (!itens.length) erros.push('itens do pedido');
-  if (erros.length) return res.status(400).json({ erro: 'Confira: ' + erros.join(', ') + '.' });
+  if (erros.length) return { erro: 'Confira: ' + erros.join(', ') + '.' };
 
   const e = b.evento;
   const evento = e && typeof e === 'object' ? {
@@ -143,11 +148,31 @@ app.post('/api/pedidos', (req, res) => {
     total: Math.round(itens.reduce((s, i) => s + i.qtd * i.preco, 0) * 100) / 100,
     litros: itens.reduce((s, i) => s + i.qtd * i.litros, 0)
   };
+  return { pedido };
+}
+function registrar(pedido, status) {
   db.criarPedido(pedido);
+  if (status !== 'novo') db.mudarStatus(pedido.id, status);
   const { token, ...semToken } = pedido;
-  avisar('novo', { ...semToken, status: 'novo', atualizado: pedido.criado });
-  console.log(`Novo pedido ${pedido.num} de ${cliente.nome} — R$ ${pedido.total}`);
-  res.status(201).json({ id: pedido.id, num: pedido.num, token, total: pedido.total });
+  avisar('novo', { ...semToken, status, atualizado: Date.now() });
+  console.log(`Novo pedido ${pedido.num} (${pedido.cliente.origem}) de ${pedido.cliente.nome} — R$ ${pedido.total}`);
+}
+
+// Pedido feito pelo cliente no site (canal: 'whatsapp' quando ele escolheu mandar pelo WhatsApp)
+app.post('/api/pedidos', (req, res) => {
+  const r = montarPedido(req.body || {}, false);
+  if (r.erro) return res.status(400).json(r);
+  registrar(r.pedido, 'novo');
+  res.status(201).json({ id: r.pedido.id, num: r.pedido.num, token: r.pedido.token, total: r.pedido.total });
+});
+
+// Pedido lançado pela equipe no painel (ex.: chegou direto no WhatsApp)
+app.post('/api/admin/pedidos', exigeLogin, (req, res) => {
+  const r = montarPedido(req.body || {}, true);
+  if (r.erro) return res.status(400).json(r);
+  const status = ['novo', 'preparo', 'pronto', 'entregue'].includes(req.body?.status) ? req.body.status : 'preparo';
+  registrar(r.pedido, status);
+  res.status(201).json({ id: r.pedido.id, num: r.pedido.num, total: r.pedido.total });
 });
 
 // O cliente consulta o status só com o token que recebeu ao pedir

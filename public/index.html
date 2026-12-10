@@ -313,7 +313,7 @@ footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.4re
   <p class="note" id="hrsWarn" hidden></p>
   <label>Pagamento<select id="cPag"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
   <label>Observações<textarea id="cObs" rows="2" placeholder="Ponto de referência, voltagem da tomada etc."></textarea></label>
-  <a class="btn wa" id="ckWa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar pedido pelo WhatsApp</a>
+  <button class="btn wa" id="ckWa" type="button"><svg><use href="#wa"/></svg>Enviar pedido pelo WhatsApp</button>
   <button class="btn" type="submit" id="ckGo">Enviar pelo site</button>
   <p class="note" id="ckMsg" hidden role="status"></p>
  </form>
@@ -422,21 +422,31 @@ function txt(c, num) {
   let s = `Olá! Pedido Divus Beer${num ? ' ' + num : ''}\n` + L.map(l => `${l.qtd}x ${l.nome}`).join('\n') + `\nTotal: ${brl(L.reduce((a, l) => a + l.qtd * l.preco, 0))}\n${c.modo}${c.end ? ': ' + c.end : ''}\nData: ${c.data ? c.data.split('-').reverse().join('/') : 'a combinar'} ${c.hora}\nPagamento: ${c.pag}\nNome: ${c.nome}`;
   if (ev) s += `\nFesta: ${ev.tipo}, ${ev.convidados} convidados, ${ev.horas} h`; if (c.obs) s += `\nObs: ${c.obs}`; return s;
 }
-function waLink() { $('#ckWa').href = wa(txt(form())); }
+function waLink() { }
 ['#cNome', '#cTel', '#cEnd', '#cData', '#cHora', '#cPag', '#cObs'].forEach(s => $(s).addEventListener('input', () => { waLink(); hrsWarn(); }));
 { const t = new Date(); $('#cData').min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; }
-$('#ck').addEventListener('submit', async e => {
-  e.preventDefault(); const m = $('#ckMsg'); m.hidden = false; const c = form();
+// Envia o pedido para o painel. canal 'whatsapp': registra no painel e depois abre o WhatsApp com o número do pedido.
+async function enviar(canal) {
+  const m = $('#ckMsg'); m.hidden = false; const c = form();
   const falta = [!c.nome && 'nome', c.tel.replace(/\D/g, '').length < 10 && 'WhatsApp com DDD', c.modo === 'Entrega' && !c.end && 'endereço', !c.data && 'data', !c.hora && 'horário'].filter(Boolean);
   if (falta.length) { m.textContent = 'Falta preencher: ' + falta.join(', ') + '.'; return; }
-  m.textContent = 'Enviando…'; $('#ckGo').disabled = true;
+  const janela = canal === 'whatsapp' ? window.open('about:blank', '_blank') : null; // abre já no clique para o navegador não bloquear
+  m.textContent = 'Enviando…'; $('#ckGo').disabled = $('#ckWa').disabled = true;
+  const abrirWa = url => { if (janela && !janela.closed) janela.location.href = url; else location.href = url; };
   try {
-    const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cliente: c, itens: lines().map(l => ({ id: l.id, qtd: l.qtd })), evento: ls.get('dv_evt') || null }) });
+    const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ canal, cliente: c, itens: lines().map(l => ({ id: l.id, qtd: l.qtd })), evento: ls.get('dv_evt') || null }) });
     const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.erro || '');
+    const msg = txt(c, d.num);
     ls.set('dv_last', { id: d.id, num: d.num, token: d.token, nome: c.nome, total: d.total }); cart = {}; ls.del('dv_evt'); save(); m.hidden = true; track();
-  } catch (err) { m.textContent = (err.message || 'Não deu para enviar agora.') + ' Use o botão verde para mandar pelo WhatsApp.'; }
-  $('#ckGo').disabled = false;
-});
+    if (canal === 'whatsapp') abrirWa(wa(msg));
+  } catch (err) {
+    if (canal === 'whatsapp') { abrirWa(wa(txt(c))); m.textContent = 'Abrimos o WhatsApp com o seu pedido. É só enviar a mensagem.'; }
+    else { if (janela) janela.close(); m.textContent = (err.message || 'Não deu para enviar agora.') + ' Use o botão verde para mandar pelo WhatsApp.'; }
+  }
+  $('#ckGo').disabled = $('#ckWa').disabled = false;
+}
+$('#ck').addEventListener('submit', e => { e.preventDefault(); enviar('site'); });
+$('#ckWa').addEventListener('click', () => enviar('whatsapp'));
 
 /* ===== Acompanhamento ===== */
 const ST = { novo: 'Recebido', preparo: 'Em preparo', pronto: 'Saiu / pronto', entregue: 'Entregue', cancelado: 'Cancelado' }, ORD = ['novo', 'preparo', 'pronto', 'entregue'];
